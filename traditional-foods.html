@@ -49,24 +49,64 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* Shared site-wide header: identical across all Aaharam pages */
-.site-header{position:sticky;top:0;z-index:1000;background:rgba(251,249,243,.98);border-bottom:1px solid #e4dccd;backdrop-filter:blur(12px)}
-.site-header-inner{width:min(1440px,calc(100% - 48px));min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.site-brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none;color:#173c2d}
-.site-brand img{width:54px;height:54px;object-fit:contain;display:block}
+/* Shared APA header: stronger brand hierarchy, readable navigation, responsive menu */
+.site-header{position:sticky;top:0;z-index:1000;background:#F8F3E9;border-bottom:2px solid #C9A45C;box-shadow:0 4px 16px rgba(24,43,34,.07)}
+.site-header-inner{width:min(1440px,calc(100% - 64px));min-height:100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;text-decoration:none;color:#2E5D34}
+.site-brand img{width:68px;height:68px;object-fit:contain;display:block}
 .site-brand-copy{display:flex;flex-direction:column;line-height:1.15}
-.site-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:#173c2d}
-.site-brand-tag{font-family:'DM Sans',Arial,sans-serif;font-size:9px;letter-spacing:.55px;color:#8c6d3d;margin-top:5px}
-.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.35vw,21px);flex-wrap:wrap}
-.site-nav a{font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;color:#1d2d24;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
-.site-nav a:hover,.site-nav a[aria-current="page"]{color:#173c2d;border-bottom-color:#2e5d34}
-@media(max-width:1050px){.site-header-inner{padding:10px 0;align-items:flex-start;flex-direction:column;gap:7px}.site-nav{justify-content:flex-start;gap:9px 18px;padding-bottom:5px}}
-@media(max-width:600px){.site-header-inner{width:calc(100% - 28px)}.site-brand img{width:44px;height:44px}.site-brand-name{font-size:16px}.site-brand-tag{font-size:8px}.site-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:16px;scrollbar-width:thin}.site-nav a{font-size:11px}}
+.site-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:700;color:#2E5D34;letter-spacing:.1px}
+.site-brand-tag{font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.45px;color:#704522;margin-top:7px}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,1.5vw,24px);flex-wrap:nowrap}
+.site-nav a{font-family:'DM Sans',Arial,sans-serif;font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:#263b2e;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#2E5D34;border-bottom-color:#C9A45C}
+.site-nav a:last-child{background:#2E5D34;color:#F8F3E9;padding:11px 17px;border:1px solid #2E5D34;border-radius:3px}
+.site-nav a:last-child:hover{background:#704522;border-color:#704522}
+.site-menu-toggle{display:none;border:1px solid #C9A45C;background:transparent;color:#2E5D34;border-radius:3px;padding:9px 12px;font:600 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
+@media(max-width:1100px){
+ .site-header-inner{width:calc(100% - 40px);min-height:88px;flex-wrap:wrap;gap:0}
+ .site-brand img{width:60px;height:60px}
+ .site-brand-name{font-size:21px}
+ .site-menu-toggle{display:inline-flex;align-items:center;gap:8px}
+ .site-nav{display:none;order:3;width:100%;padding:8px 0 16px;align-items:stretch;flex-direction:column;gap:0}
+ .site-nav.is-open{display:flex}
+ .site-nav a{padding:13px 4px;border-bottom:1px solid #e4dccd;font-size:15px}
+ .site-nav a:last-child{margin-top:10px;text-align:center;border-radius:3px;padding:12px}
+}
+@media(max-width:600px){
+ .site-header-inner{width:calc(100% - 28px);min-height:76px}
+ .site-brand{gap:9px}
+ .site-brand img{width:49px;height:49px}
+ .site-brand-name{font-size:17px}
+ .site-brand-tag{font-size:9px;letter-spacing:.2px;margin-top:5px}
+ .site-menu-toggle{font-size:13px;padding:8px 10px}
+}
 </style></head><body>
-<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html" aria-current="page">Traditional Foods</a><a href="naturals.html">Naturals</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
+<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><button class="site-menu-toggle" type="button" aria-controls="apa-main-nav" aria-expanded="false">☰ <span>Menu</span></button><nav id="apa-main-nav" class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html" aria-current="page">Traditional Foods</a><a href="naturals.html">Naturals</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main><section class="hero"><div class="container"><span class="eyebrow">Traditional Foods · Sweets · Savouries · Pickles · Podis</span><h1>Traditional Foods<br>with Authentic Flavours.</h1><p class="tag">Time-honoured recipes, made with care.</p></div></section>
 <section class="container hero-intro"><div><span class="smallcap">Traditional pantry favourites</span><h2>Familiar Flavours.<br>Made with Care.</h2></div><p>From festive sweets and traditional savouries to everyday pantry favourites, explore the varieties listed below. Availability, pack sizes, preparation timelines and pricing can be confirmed through enquiry.</p></section>
 <section class="menu-section" id="sweets"><div class="container"><div class="section-heading"><span class="eyebrow">Made for celebrations</span><h2>1. Traditional Sweets</h2><p>Traditional varieties for family celebrations, festive occasions and special orders.</p></div><div class="list-columns"><article class="list-card"><h3>Traditional Andhra &amp; Telangana Sweets</h3><ul><li>Ariselu</li><li>Nethi Ariselu</li><li>Nuvvula Ariselu</li><li>Madata Khaja</li><li>Kakinada Kaja</li><li>Bobbatlu / Bakshalu</li><li>Kajjikayalu</li><li>Poornam Boorelu</li><li>Kobbari Boorelu</li><li>Bellam Chalimidi</li></ul></article><article class="list-card"><h3>Traditional Laddus &amp; Undalu</h3><ul><li>Sunnundalu</li><li>Boondi Laddu</li><li>Rava Laddu</li><li>Besan Laddu</li><li>Nuvvula Laddu</li><li>Palli Laddu</li><li>Kobbari Laddu</li><li>Dry Fruit Laddu</li><li>Bandar Laddu</li></ul></article><article class="list-card"><h3>Classic &amp; Festive Sweets</h3><ul><li>Gulab Jamun</li><li>Mysore Pak</li><li>Jangri</li></ul><p style="margin-top:12px">And many more delightful traditional varieties to come!</p></article></div><div class="note">Varieties require advance enquiry and are subject to preparation capacity and availability.</div></div></section><section class="menu-section" id="savouries"><div class="container"><div class="section-heading"><span class="eyebrow">Traditional homemade favourites</span><h2>2. Traditional Pindi Vantalu &amp; Savouries</h2><p>Dry savouries and regional specialities for regular offerings and advance orders.</p></div><div class="list-columns"><article class="list-card"><h3>Regular Offerings · 1</h3><ul><li>Murukulu</li><li>Janthikalu</li><li>Chegodilu</li><li>Chudwa (Atukula Mixture)</li><li>Khara Boondi</li><li>Karappusa</li><li>Ribbon Pakoda</li><li>Pappu Chekkalu</li><li>Kaju Mixture</li><li>Masala Palli</li></ul></article><article class="list-card"><h3>Regular Offerings · 2</h3><ul><li>Boondi Mixture</li><li>Sakinalu</li><li>Karam Gavvalu</li><li>Sannapusa</li><li>Palli Pakodi</li><li>Kaju Pakodi</li><li>Karam Senagapappu</li><li>Karam Sakinalu</li><li>Pachi Mirchi Chekkalu</li><li>Vamu Pusa</li></ul></article><article class="list-card"><h3>Advance-Order Specialities</h3><ul><li>Sakinalu</li><li>Pachi Mirchi Chekkalu</li><li>Palli Garelu</li><li>Pappu Garelu</li><li>Ragi Garelu</li><li>Peanut Garelu</li><li>Madugulu</li><li>Karam Sakinalu</li></ul><p style="margin-top:12px">Some items also appear in regular offerings, as agreed.</p></article></div><div class="note">Freshly prepared items are made to order. Please enquire in advance to confirm availability and preparation time.</div></div></section><section class="menu-section" id="pickles-podis"><div class="container"><div class="section-heading"><span class="eyebrow">Traditional pantry favourites</span><h2>3. Pickles, Karam Podis &amp; Condiments</h2><p>Traditional pachallu and podis. Availability, pack sizes and pricing can be confirmed by enquiry.</p></div><div class="list-columns"><article class="list-card"><h3>Traditional Pickles (Pachallu)</h3><ul><li>Mango Avakaya</li><li>Allam Pachadi</li><li>Tomato Pachadi</li><li>Gongura Pachadi</li><li>Usirikaya Pachadi</li><li>Dosakaya Pachadi</li><li>Pandu Mirchi Pachadi</li></ul></article><article class="list-card"><h3>Traditional Karam Podis</h3><ul><li>Kandi Podi</li><li>Nuvvula Podi</li><li>Karivepaku Podi</li><li>Palli Podi</li><li>Putnala Podi</li><li>Idli Karam Podi</li></ul></article><article class="list-card"><h3>Speciality Podis &amp; Condiments</h3><ul><li>Flaxseed Podi</li><li>Garlic Karam Podi</li><li>Dry Coconut Podi</li><li>Curry Leaf Podi</li><li>Sambar Karam</li><li>Munagaku Podi (Drumstick Leaves Powder)</li></ul></article></div><div class="note">These products are being organised for the menu. Please enquire to confirm current availability before ordering.</div></div></section>
 <section class="menu-section"><div class="container"><div class="order-panel"><h3>Enquire About Traditional Foods</h3><p>Tell us which items you are interested in, the required quantity and when you need them. We will confirm availability, preparation time and pricing before accepting your order.</p><a class="cta" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20traditional%20foods.%20Items%3A%20%20Quantity%3A%20%20Required%20date%3A%20" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a></div></div></section></main>
 <footer><div class="container"><strong>ANNAM PARABRAHMA AAHARAM</strong><p>Feeding The Soul, Not Just The Body</p><p style="font-size:10px;color:#d7dfd6">Hero image: “Diwali Sweets and Snacks” by Linga007, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</p>
 <p>Hyderabad, Telangana · <a href="https://instagram.com/annamparabrahmaaaharam" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="mailto:annamparabrahma@gmail.com">Email us</a></p><p><a href="catering-menu.html">Vegetarian Catering</a> · <a href="index.html">Home</a></p><p>© 2026 Annam Parabrahma Aaharam. All Rights Reserved.</p></div></footer>
-<a class="float" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20traditional%20foods." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">✆</a></body></html>
+<a class="float" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20traditional%20foods." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">✆</a><script>
+(function(){
+ const toggle=document.querySelector('.site-menu-toggle');
+ const nav=document.querySelector('.site-nav');
+ if(!toggle||!nav)return;
+ toggle.addEventListener('click',function(){
+   const open=toggle.getAttribute('aria-expanded')==='true';
+   toggle.setAttribute('aria-expanded',String(!open));
+   nav.classList.toggle('is-open',!open);
+   toggle.innerHTML=!open?'✕ <span>Close</span>':'☰ <span>Menu</span>';
+ });
+ nav.querySelectorAll('a').forEach(function(link){
+   link.addEventListener('click',function(){
+     nav.classList.remove('is-open');
+     toggle.setAttribute('aria-expanded','false');
+     toggle.innerHTML='☰ <span>Menu</span>';
+   });
+ });
+})();
+</script>
+</body></html>

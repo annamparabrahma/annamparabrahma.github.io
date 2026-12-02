@@ -305,23 +305,43 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 }
 
 /* Shared site-wide header: identical across all Aaharam pages */
-.site-header{position:sticky;top:0;z-index:1000;background:rgba(251,249,243,.98);border-bottom:1px solid #e4dccd;backdrop-filter:blur(12px)}
-.site-header-inner{width:min(1440px,calc(100% - 48px));min-height:82px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.site-brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none;color:#173c2d}
-.site-brand img{width:54px;height:54px;object-fit:contain;display:block}
+/* Shared APA header: stronger brand hierarchy, readable navigation, responsive menu */
+.site-header{position:sticky;top:0;z-index:1000;background:#F8F3E9;border-bottom:2px solid #C9A45C;box-shadow:0 4px 16px rgba(24,43,34,.07)}
+.site-header-inner{width:min(1440px,calc(100% - 64px));min-height:100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;text-decoration:none;color:#2E5D34}
+.site-brand img{width:68px;height:68px;object-fit:contain;display:block}
 .site-brand-copy{display:flex;flex-direction:column;line-height:1.15}
-.site-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;color:#173c2d}
-.site-brand-tag{font-family:'DM Sans',Arial,sans-serif;font-size:9px;letter-spacing:.55px;color:#8c6d3d;margin-top:5px}
-.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.35vw,21px);flex-wrap:wrap}
-.site-nav a{font-family:'DM Sans',Arial,sans-serif;font-size:12px;font-weight:600;line-height:1.3;text-decoration:none;color:#1d2d24;padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap}
-.site-nav a:hover,.site-nav a[aria-current="page"]{color:#173c2d;border-bottom-color:#2e5d34}
-@media(max-width:1050px){.site-header-inner{padding:10px 0;align-items:flex-start;flex-direction:column;gap:7px}.site-nav{justify-content:flex-start;gap:9px 18px;padding-bottom:5px}}
-@media(max-width:600px){.site-header-inner{width:calc(100% - 28px)}.site-brand img{width:44px;height:44px}.site-brand-name{font-size:16px}.site-brand-tag{font-size:8px}.site-nav{width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:16px;scrollbar-width:thin}.site-nav a{font-size:11px}}
+.site-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:700;color:#2E5D34;letter-spacing:.1px}
+.site-brand-tag{font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.45px;color:#704522;margin-top:7px}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,1.5vw,24px);flex-wrap:nowrap}
+.site-nav a{font-family:'DM Sans',Arial,sans-serif;font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:#263b2e;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#2E5D34;border-bottom-color:#C9A45C}
+.site-nav a:last-child{background:#2E5D34;color:#F8F3E9;padding:11px 17px;border:1px solid #2E5D34;border-radius:3px}
+.site-nav a:last-child:hover{background:#704522;border-color:#704522}
+.site-menu-toggle{display:none;border:1px solid #C9A45C;background:transparent;color:#2E5D34;border-radius:3px;padding:9px 12px;font:600 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
+@media(max-width:1100px){
+ .site-header-inner{width:calc(100% - 40px);min-height:88px;flex-wrap:wrap;gap:0}
+ .site-brand img{width:60px;height:60px}
+ .site-brand-name{font-size:21px}
+ .site-menu-toggle{display:inline-flex;align-items:center;gap:8px}
+ .site-nav{display:none;order:3;width:100%;padding:8px 0 16px;align-items:stretch;flex-direction:column;gap:0}
+ .site-nav.is-open{display:flex}
+ .site-nav a{padding:13px 4px;border-bottom:1px solid #e4dccd;font-size:15px}
+ .site-nav a:last-child{margin-top:10px;text-align:center;border-radius:3px;padding:12px}
+}
+@media(max-width:600px){
+ .site-header-inner{width:calc(100% - 28px);min-height:76px}
+ .site-brand{gap:9px}
+ .site-brand img{width:49px;height:49px}
+ .site-brand-name{font-size:17px}
+ .site-brand-tag{font-size:9px;letter-spacing:.2px;margin-top:5px}
+ .site-menu-toggle{font-size:13px;padding:8px 10px}
+}
 </style>
 </head>
 <body>
 <div class="topline">Vegetarian Cloud Kitchen & Catering · Hyderabad · Prepared with care, served with gratitude</div>
-<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html">Traditional Foods</a><a href="naturals.html">Naturals</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
+<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><button class="site-menu-toggle" type="button" aria-controls="apa-main-nav" aria-expanded="false">☰ <span>Menu</span></button><nav id="apa-main-nav" class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html">Traditional Foods</a><a href="naturals.html">Naturals</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><div class="kicker">Vegetarian Cloud Kitchen · Catering · Hyderabad</div><h1>Vegetarian Cloud Kitchen<br><em>&amp; Catering in Hyderabad.</em></h1>
 <p>Every meal has a story, and every gathering deserves something special. Rooted in traditional food wisdom and prepared with care, we bring homely vegetarian meals, familiar traditional flavours and thoughtful catering to your table. We believe food is sacred, serving is devotion, and every meal deserves to be prepared and shared with respect.
@@ -662,4 +682,24 @@ Discuss Your Catering Requirements ↗
 </footer>
 <a class="float" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20food%20services." aria-label="Chat on WhatsApp" target="_blank" rel="noopener">✆</a>
 
+<script>
+(function(){
+ const toggle=document.querySelector('.site-menu-toggle');
+ const nav=document.querySelector('.site-nav');
+ if(!toggle||!nav)return;
+ toggle.addEventListener('click',function(){
+   const open=toggle.getAttribute('aria-expanded')==='true';
+   toggle.setAttribute('aria-expanded',String(!open));
+   nav.classList.toggle('is-open',!open);
+   toggle.innerHTML=!open?'✕ <span>Close</span>':'☰ <span>Menu</span>';
+ });
+ nav.querySelectorAll('a').forEach(function(link){
+   link.addEventListener('click',function(){
+     nav.classList.remove('is-open');
+     toggle.setAttribute('aria-expanded','false');
+     toggle.innerHTML='☰ <span>Menu</span>';
+   });
+ });
+})();
+</script>
 </body></html>

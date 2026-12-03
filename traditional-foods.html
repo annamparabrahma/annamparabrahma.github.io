@@ -153,14 +153,19 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 @media(max-width:760px){.category-enquiry-cta{width:calc(100% - 30px);padding-bottom:24px}.category-enquiry-cta .cta{width:100%;justify-content:center}}
 
 /* Floating multi-item enquiry helper */
-.floating-enquiry{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:min(460px,calc(100% - 32px));padding:13px 16px;background:#fffdf8;border:1px solid #d9c7a2;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;gap:8px}
+.floating-enquiry{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;width:min(460px,calc(100% - 32px));padding:13px 16px;background:#fffdf8;border:1px solid #d9c7a2;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;gap:8px;max-height:min(70vh,560px);overflow-y:auto}
 .floating-enquiry.is-visible{display:grid}
 .floating-enquiry-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--forest);font-weight:700;font-size:14px;line-height:1.3}
 .floating-enquiry-count{font-variant-numeric:tabular-nums}
 .floating-enquiry-copy{margin:0;color:#687168;font-size:11px;line-height:1.45}
+.floating-enquiry-toggle{width:100%;min-height:42px;padding:10px 14px;border:1px solid var(--forest);background:#f4efe5;color:var(--forest);cursor:pointer;font:700 11px var(--sans);letter-spacing:.35px}
+.floating-enquiry-details{display:grid;gap:10px}
+.floating-enquiry-items{list-style:none;padding:0;margin:0;max-height:230px;overflow-y:auto}
+.floating-enquiry-items li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e6ddcc;color:#344238;font-size:12px;line-height:1.4}
+.floating-enquiry-items li button{flex:0 0 auto;border:1px solid #d9c7a2;background:transparent;color:var(--forest);padding:5px 8px;cursor:pointer;font:600 10px var(--sans)}
 .floating-enquiry-action{display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;background:var(--forest);color:#fff;text-decoration:none;font:700 11px var(--sans);letter-spacing:.6px;text-transform:uppercase}
 .floating-enquiry-action:hover{background:#704522}
-@media(max-width:760px){.floating-enquiry{bottom:10px;width:calc(100% - 20px);padding:12px 13px;gap:7px}.floating-enquiry-copy{font-size:10px}.floating-enquiry-action{min-height:40px}}
+@media(max-width:760px){.floating-enquiry{bottom:10px;width:calc(100% - 20px);padding:12px 13px;gap:7px}.floating-enquiry-copy{font-size:10px}.floating-enquiry-action{min-height:40px}.floating-enquiry-items{max-height:180px}}
 
 </style></head><body>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><button class="site-menu-toggle" type="button" aria-controls="apa-main-nav" aria-expanded="false">☰ <span>Menu</span></button><nav id="apa-main-nav" class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html" aria-current="page">Traditional Foods</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
@@ -168,7 +173,7 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 <section class="hero"><div class="container"><span class="eyebrow">Annam Parabrahma Aaharam · Traditional Foods</span><h1>Traditional Sweets &amp; Snacks<br><em>Made with Care</em></h1><p class="tag">Feeding The Soul, Not Just The Body.</p><p>A delightful selection of homemade sweets, snacks, pickles and karam podis, prepared with care and inspired by traditional recipes.</p></div></section>
 <nav class="category-subnav" aria-label="Traditional foods categories"><div class="category-subnav-inner"><a href="#sweets">Sweets</a><a href="#savouries">Snacks</a><a href="#pickles">Pickles</a><a href="#podis">Podis</a></div></nav>
 
-<section class="container hero-intro"><div><span class="smallcap">Our traditional collection</span><h2>Festive favourites.<br>Thoughtfully prepared.</h2></div><p>Choose 250 g, 500 g or 1 kg to view the pack price. Every order is confirmed personally before preparation.</p></section>
+<section class="container hero-intro"><div><h2>The Taste of Homemade, The Love of Tradition.</h2></div><p>Choose your preferred pack size to view the price. We’ll personally confirm availability and order details before preparation.</p></section>
 <section class="menu-section" id="sweets"><div class="container"><div class="section-heading"><span class="eyebrow">01 · Sweet collection</span><h2>Traditional Sweets</h2><p>Traditional Indian sweets for festive occasions, family gatherings and special moments.</p></div><div class="product-grid"><article class="product-card" data-product="Nethi Ariselu" data-base-price="850">
  <div class="product-photo" role="img" aria-label="Photo of Nethi Ariselu — image to be added"></div>
  <div class="product-category">TRADITIONAL SWEET</div>
@@ -980,7 +985,11 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 <div class="floating-enquiry" id="floating-enquiry" aria-label="Your enquiry selection">
  <div class="floating-enquiry-top"><span class="floating-enquiry-count" id="floating-enquiry-count" aria-live="polite">1 item selected</span><span aria-hidden="true">✓</span></div>
  <p class="floating-enquiry-copy">You can add more items from any category. Everything will be combined into one enquiry.</p>
- <a class="floating-enquiry-action enquiry-send" href="#" aria-disabled="true">Send One WhatsApp Enquiry ↗</a>
+ <button type="button" class="floating-enquiry-toggle" id="floating-enquiry-toggle" aria-expanded="false" aria-controls="floating-enquiry-details">View Selected Items &amp; Send Enquiry</button>
+ <div class="floating-enquiry-details" id="floating-enquiry-details" hidden>
+  <ul class="floating-enquiry-items" id="floating-enquiry-items" aria-live="polite"></ul>
+  <a class="floating-enquiry-action enquiry-send" href="#" aria-disabled="true">Send One WhatsApp Enquiry ↗</a>
+ </div>
 </div>
 <a class="float" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20traditional%20foods." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">✆</a><script>
 (function(){
@@ -1009,12 +1018,35 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
  const selections=new Map();
  const sends=document.querySelectorAll('.enquiry-send');
  function packLabel(g){return g===1000?'1 kg':g+' g';}
+ const floatingToggle=document.getElementById('floating-enquiry-toggle');
+ const floatingDetails=document.getElementById('floating-enquiry-details');
+ if(floatingToggle&&floatingDetails){
+  floatingToggle.addEventListener('click',()=>{
+   const expanded=floatingToggle.getAttribute('aria-expanded')==='true';
+   floatingToggle.setAttribute('aria-expanded',String(!expanded));
+   floatingDetails.hidden=expanded;
+   floatingToggle.textContent=expanded?'View Selected Items & Send Enquiry':'Hide Selected Items';
+  });
+ }
  function render(){
   const floating=document.getElementById('floating-enquiry');
   const floatingCount=document.getElementById('floating-enquiry-count');
+  const floatingItems=document.getElementById('floating-enquiry-items');
   if(floating&&floatingCount){
    floating.classList.toggle('is-visible',selections.size>0);
    floatingCount.textContent=selections.size+' '+(selections.size===1?'item':'items')+' selected';
+  }
+  if(floatingItems){
+   floatingItems.innerHTML='';
+   selections.forEach((item,key)=>{
+    const li=document.createElement('li');
+    const label=document.createElement('span');
+    label.textContent=item.name+' — '+item.pack+' — '+money(item.price);
+    const remove=document.createElement('button');
+    remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+item.name);
+    remove.addEventListener('click',()=>{selections.delete(key);render();});
+    li.append(label,remove);floatingItems.appendChild(li);
+   });
   }
   document.querySelectorAll('.product-card').forEach(card=>{
    const product=card.dataset.product,button=card.querySelector('.add-to-enquiry');

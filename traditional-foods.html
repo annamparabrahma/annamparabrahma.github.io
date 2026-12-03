@@ -1007,6 +1007,13 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
    li.append(label,remove);list.appendChild(li);
   });
   empty.hidden=selections.size>0;
+  document.querySelectorAll('.product-card').forEach(card=>{
+   const product=card.dataset.product,button=card.querySelector('.add-to-enquiry');
+   const added=selections.has(product);
+   button.textContent=added?'Added ✓':'Add to Enquiry';
+   button.classList.toggle('is-added',added);
+   button.setAttribute('aria-pressed',String(added));
+  });
   sends.forEach(link=>link.setAttribute('aria-disabled',String(selections.size===0)));
   if(!selections.size){sends.forEach(link=>link.href='#enquiry-panel');return;}
   const lines=Array.from(selections.values()).map(x=>'- '+x.name+' | '+x.pack+' | '+money(x.price));
@@ -1031,10 +1038,16 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
     add.textContent='Add to Enquiry';add.classList.remove('is-added');
    });
   });
+  add.setAttribute('aria-pressed','false');
   add.addEventListener('click',()=>{
    if(!selected)return;
-   selections.set(product,selected);
-   add.textContent='Added ✓';add.classList.add('is-added');render();
+   const current=selections.get(product);
+   if(current && current.grams===selected.grams && current.price===selected.price){
+    selections.delete(product);
+   }else{
+    selections.set(product,selected);
+   }
+   render();
   });
   const def=card.querySelector('.pack-option[data-grams="'+(card.dataset.defaultGrams||'1000')+'"]');
   if(def)def.click();

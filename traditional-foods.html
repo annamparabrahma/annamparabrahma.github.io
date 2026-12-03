@@ -112,6 +112,22 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 @media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
 @media(max-width:380px){.product-grid{grid-template-columns:1fr!important}}
 
+
+/* Mobile hero contrast and typography refinement */
+@media(max-width:760px){
+ .hero{min-height:640px;background-position:58% center}
+ .hero:before{background:linear-gradient(90deg,rgba(8,34,24,.94) 0%,rgba(8,34,24,.84) 58%,rgba(8,34,24,.58) 100%)}
+ .hero .container{padding:58px 0 64px}
+ .hero .eyebrow{display:block;color:#e4c58b;font-size:10px;line-height:1.7;letter-spacing:1.4px;max-width:95%}
+ .hero h1{color:#fffaf0;font-size:clamp(38px,10.5vw,54px);line-height:1.06;letter-spacing:-.9px;max-width:100%;margin:17px 0 12px}
+ .hero h1 em{color:#e2bd7d}
+ .hero .tag{color:#f2dfbb;font-size:18px;line-height:1.35}
+ .hero p:not(.tag){color:#fffaf0;font-size:14px;line-height:1.65;max-width:440px}
+ .hero-actions{gap:12px}
+ .hero-enquire{padding:13px 15px;font-size:10px}
+ .hero-menu-link{color:#fffaf0;font-size:11px}
+}
+
 </style></head><body>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><button class="site-menu-toggle" type="button" aria-controls="apa-main-nav" aria-expanded="false">☰ <span>Menu</span></button><nav id="apa-main-nav" class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html" aria-current="page">Traditional Foods</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main>

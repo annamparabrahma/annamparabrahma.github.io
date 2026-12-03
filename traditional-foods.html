@@ -128,10 +128,22 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
  .hero-menu-link{color:#fffaf0;font-size:11px}
 }
 
+
+/* Traditional Foods category navigation and five-column catalogue */
+.category-subnav{position:sticky;top:100px;z-index:45;background:rgba(248,243,233,.97);border-top:1px solid #e6ddcc;border-bottom:1px solid #d9c7a2;backdrop-filter:blur(10px)}
+.category-subnav-inner{width:min(1240px,calc(100% - 48px));margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.category-subnav a{display:inline-flex;align-items:center;justify-content:center;min-width:120px;padding:9px 20px;border:1px solid #d9c7a2;color:var(--forest);background:#fffdf8;text-decoration:none;font:600 12px var(--sans);letter-spacing:.4px;transition:background .2s,color .2s,border-color .2s}
+.category-subnav a:hover,.category-subnav a:focus{background:var(--forest);color:#fff;border-color:var(--forest)}
+.product-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+@media(max-width:1100px){.category-subnav{top:88px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:760px){.category-subnav{top:76px}.category-subnav-inner{width:calc(100% - 20px);gap:7px;padding:9px 0}.category-subnav a{min-width:0;flex:1 1 calc(50% - 7px);padding:9px 8px;font-size:11px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+@media(max-width:380px){.product-grid{grid-template-columns:1fr!important}}
 </style></head><body>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="index.html"><img src="/images/logo-emblem-128.webp" alt="Annam Parabrahma Aaharam emblem"><span class="site-brand-copy"><span class="site-brand-name">Annam Parabrahma Aaharam</span><span class="site-brand-tag">Feeding The Soul, Not Just The Body</span></span></a><button class="site-menu-toggle" type="button" aria-controls="apa-main-nav" aria-expanded="false">☰ <span>Menu</span></button><nav id="apa-main-nav" class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="current-menu.html">Cloud Kitchen</a><a href="catering-menu.html">Catering</a><a href="traditional-foods.html" aria-current="page">Traditional Foods</a><a href="index.html#story">About</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main>
 <section class="hero"><div class="container"><span class="eyebrow">Annam Parabrahma Aaharam · Traditional Foods</span><h1>Traditional Sweets &amp; Savouries<br><em>Made with Care</em></h1><p class="tag">Feeding The Soul, Not Just The Body.</p><p>Explore our traditional sweets, savouries, Andhra pickles and karam podis. Choose a pack size to view its price and enquire on WhatsApp.</p><div class="hero-actions"><a class="hero-enquire" href="#sweets">Explore the collection</a><a class="hero-menu-link" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20traditional%20sweets%20and%20savouries." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a></div></div></section>
+<nav class="category-subnav" aria-label="Traditional foods categories"><div class="category-subnav-inner"><a href="#sweets">Sweets</a><a href="#savouries">Savouries</a><a href="#pickles">Pickles</a><a href="#podis">Podis</a></div></nav>
+
 <section class="container hero-intro"><div><span class="smallcap">Our traditional collection</span><h2>Festive favourites.<br>Thoughtfully prepared.</h2></div><p>Choose 250 g, 500 g or 1 kg to view the pack price. Every order is confirmed personally before preparation.</p></section>
 <section class="menu-section" id="sweets"><div class="container"><div class="section-heading"><span class="eyebrow">01 · Sweet collection</span><h2>Traditional Sweets</h2><p>Traditional Andhra and Indian sweets for festive occasions, family gatherings and special moments.</p></div><div class="product-grid"><article class="product-card" data-product="Nethi Ariselu" data-base-price="850">
     <div class="product-photo" role="img" aria-label="Photo of Nethi Ariselu — image to be added"></div>

@@ -164,6 +164,7 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 .floating-enquiry-items{list-style:none;padding:0;margin:0;max-height:230px;overflow-y:auto}
 .floating-enquiry-items li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e6ddcc;color:#344238;font-size:12px;line-height:1.4}
 .floating-enquiry-items li button{flex:0 0 auto;border:1px solid #d9c7a2;background:transparent;color:var(--forest);padding:5px 8px;cursor:pointer;font:600 10px var(--sans)}
+.floating-enquiry-total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #d9c7a2;color:var(--forest);font-size:12px;font-weight:700}.floating-enquiry-total strong{font:700 20px var(--serif);white-space:nowrap}
 .floating-enquiry-action{display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;background:var(--forest);color:#fff;text-decoration:none;font:700 11px var(--sans);letter-spacing:.6px;text-transform:uppercase}
 .floating-enquiry-action:hover{background:#704522}
 @media(max-width:760px){.hero-intro h2{font-size:clamp(22px,5.4vw,32px);white-space:normal}.floating-enquiry{bottom:10px;width:calc(100% - 20px);padding:12px 13px;gap:7px}.floating-enquiry-copy{font-size:10px}.floating-enquiry-action{min-height:40px}.floating-enquiry-items{max-height:180px}}
@@ -990,6 +991,7 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
  <button type="button" class="floating-enquiry-toggle" id="floating-enquiry-toggle" aria-expanded="false" aria-controls="floating-enquiry-details">View Selected Items &amp; Send Enquiry</button>
  <div class="floating-enquiry-details" id="floating-enquiry-details" hidden>
   <ul class="floating-enquiry-items" id="floating-enquiry-items" aria-live="polite"></ul>
+  <div class="floating-enquiry-total" id="floating-enquiry-total" aria-live="polite"><span>Estimated Total</span><strong>₹0</strong></div>
   <a class="floating-enquiry-action enquiry-send" href="#" aria-disabled="true">Send One WhatsApp Enquiry ↗</a>
  </div>
 </div>
@@ -1048,6 +1050,9 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
   const floating=document.getElementById('floating-enquiry');
   const floatingCount=document.getElementById('floating-enquiry-count');
   const floatingItems=document.getElementById('floating-enquiry-items');
+  const floatingTotal=document.getElementById('floating-enquiry-total');
+  const total=Array.from(selections.values()).reduce((sum,item)=>sum+Number(item.price||0),0);
+  if(floatingTotal)floatingTotal.innerHTML='<span>Estimated Total</span><strong>'+money(total)+'</strong>';
   if(floating&&floatingCount){
    floating.classList.toggle('is-visible',selections.size>0);
    floatingCount.textContent=selections.size+' '+(selections.size===1?'item':'items')+' selected';
@@ -1079,7 +1084,8 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
   sends.forEach(link=>link.setAttribute('aria-disabled',String(selections.size===0)));
   if(!selections.size){sends.forEach(link=>link.href='#');return;}
   const lines=Array.from(selections.values()).map(x=>'- '+x.name+' | '+x.pack+' | '+money(x.price));
-  const message='Hello Annam Parabrahma Aaharam,\n\nI would like to enquire about these items:\n'+lines.join('\n')+'\n\nPlease confirm availability and delivery details.\n\nThank you.';
+  const total=Array.from(selections.values()).reduce((sum,item)=>sum+Number(item.price||0),0);
+  const message='Hello Annam Parabrahma Aaharam,\n\nI would like to enquire about these items:\n'+lines.join('\n')+'\n\nEstimated Total: '+money(total)+'\n\nPlease confirm availability and delivery details.\n\nThank you.';
   const whatsappUrl='https://wa.me/919000112505?text='+encodeURIComponent(message);
   sends.forEach(link=>link.href=whatsappUrl);
  }

@@ -357,9 +357,8 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 .review-controls{display:flex;gap:10px;flex-shrink:0}
 .review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
 .review-arrow:hover{background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
-.review-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 3px 18px;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none}
-.review-track::-webkit-scrollbar{display:none}
-.review-card{position:relative;flex:0 0 min(420px,calc(50% - 8px));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
+.review-track{display:flex;gap:16px;overflow:hidden;padding:8px 3px 18px;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;will-change:transform;transition:transform .7s ease}
+.review-card{position:relative;flex:0 0 min(420px,calc(50% - 8px));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:none;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
 .review-card:before{content:"“";position:absolute;top:14px;right:22px;font-family:Georgia,serif;font-size:66px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
 .review-card p{position:relative;margin:17px 0 18px;flex:1;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .review-card footer{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid rgba(24,43,34,.15);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.5px;color:#20392b;background:transparent;border-radius:0}
@@ -832,78 +831,60 @@ Discuss Your Catering Requirements ↗
 (function(){
  const track=document.getElementById('reviewTrack');
  if(!track)return;
- const originalCards=Array.from(track.querySelectorAll('.review-card'));
+ const originals=Array.from(track.querySelectorAll('.review-card'));
  const progress=document.querySelector('.review-progress span');
- if(originalCards.length<2)return;
+ if(originals.length<2)return;
 
- // Append enough leading cards to let the final review flow into the first seamlessly.
- originalCards.slice(0,2).forEach(card=>{
+ // Clone the opening cards so the transition from the final review back to the first is seamless.
+ originals.slice(0,2).forEach(card=>{
    const clone=card.cloneNode(true);
    clone.setAttribute('aria-hidden','true');
    clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
    track.appendChild(clone);
  });
 
- let index=0;
- let paused=false;
- let timer=null;
- let resetTimer=null;
- const gap=()=>parseFloat(getComputedStyle(track).columnGap)||16;
- const step=()=>originalCards[0].getBoundingClientRect().width+gap();
- const update=()=>{
-   if(progress)progress.style.width=(Math.min(index,originalCards.length)/originalCards.length*100)+'%';
- };
- const stop=()=>{
-   paused=true;
-   if(timer){clearInterval(timer);timer=null;}
-   if(resetTimer){clearTimeout(resetTimer);resetTimer=null;}
- };
- const moveTo=(next,behavior)=>{
-   track.scrollTo({left:next*step(),behavior:behavior});
+ let index=0, paused=false, timer=null, resetPending=false;
+ const gap=()=>parseFloat(getComputedStyle(track).gap)||16;
+ const step=()=>originals[0].getBoundingClientRect().width+gap();
+ const render=()=>{
+   track.style.transform='translate3d('+(-index*step())+'px,0,0)';
+   if(progress)progress.style.width=(Math.min(index,originals.length)/originals.length*100)+'%';
  };
  const advance=()=>{
    if(paused||document.hidden)return;
-   index+=1;
-   moveTo(index,'smooth');
-   update();
-   if(index===originalCards.length){
-     // Let the cloned first review finish sliding into view, then jump back invisibly.
-     resetTimer=setTimeout(()=>{
-       track.style.scrollBehavior='auto';
-       track.scrollLeft=0;
-       index=0;
-       update();
-       requestAnimationFrame(()=>{track.style.scrollBehavior='';});
-       resetTimer=null;
-     },700);
-   }
+   index++;
+   resetPending=index===originals.length;
+   render();
  };
  const start=()=>{
    if(timer||paused)return;
    timer=setInterval(advance,4200);
  };
+ const stop=()=>{
+   paused=true;
+   if(timer){clearInterval(timer);timer=null;}
+ };
  const resume=()=>{
-   if(resetTimer){
-     clearTimeout(resetTimer);
-     resetTimer=null;
-     track.style.scrollBehavior='auto';
-     track.scrollLeft=0;
-     index=0;
-     update();
-     requestAnimationFrame(()=>{track.style.scrollBehavior='';});
-   }
    paused=false;
    start();
  };
+ track.addEventListener('transitionend',event=>{
+   if(event.propertyName!=='transform'||!resetPending)return;
+   track.style.transition='none';
+   index=0;
+   resetPending=false;
+   render();
+   track.offsetHeight;
+   track.style.transition='';
+ });
  document.querySelectorAll('[data-review-direction]').forEach(button=>{
    button.addEventListener('click',()=>{
      stop();
+     resetPending=false;
      const direction=Number(button.getAttribute('data-review-direction'));
-     index=Math.max(0,Math.min(originalCards.length-1,index+direction));
-     moveTo(index,'smooth');
-     update();
-     // Manual navigation resumes automatically after a short reading pause.
-     resetTimer=setTimeout(()=>{resetTimer=null;paused=false;start();},5000);
+     index=(index+direction+originals.length)%originals.length;
+     render();
+     setTimeout(resume,3500);
    });
  });
  track.addEventListener('mouseenter',stop);
@@ -913,21 +894,10 @@ Discuss Your Catering Requirements ↗
    if(!track.contains(event.relatedTarget))resume();
  });
  track.addEventListener('pointerdown',stop,{passive:true});
- track.addEventListener('touchend',()=>{setTimeout(resume,2200);},{passive:true});
- track.addEventListener('scroll',()=>{
-   if(!paused){
-     const position=Math.round(track.scrollLeft/step());
-     if(position<originalCards.length)index=position;
-     update();
-   }
- },{passive:true});
+ track.addEventListener('touchend',()=>setTimeout(resume,1800),{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume();});
- window.addEventListener('resize',()=>{
-   track.style.scrollBehavior='auto';
-   track.scrollLeft=index*step();
-   requestAnimationFrame(()=>{track.style.scrollBehavior='';});
- });
- update();
+ window.addEventListener('resize',render);
+ render();
  start();
 })();
 

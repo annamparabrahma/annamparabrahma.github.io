@@ -840,8 +840,8 @@ Discuss Your Catering Requirements ↗
  const progress=document.querySelector('.review-progress span');
  if(originals.length<2)return;
 
- // Clone the opening cards so the transition from the final review back to the first is seamless.
- originals.slice(0,2).forEach(card=>{
+ // Add only one invisible hand-off card. It is the first review repeated at the loop boundary, not an extra customer review.
+ originals.slice(0,1).forEach(card=>{
    const clone=card.cloneNode(true);
    clone.setAttribute('aria-hidden','true');
    clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
@@ -863,7 +863,7 @@ Discuss Your Catering Requirements ↗
  };
  const start=()=>{
    if(timer||paused)return;
-   timer=setInterval(advance,4200);
+   timer=setInterval(advance,5000);
  };
  const stop=()=>{
    paused=true;
@@ -892,14 +892,15 @@ Discuss Your Catering Requirements ↗
      setTimeout(resume,3500);
    });
  });
- track.addEventListener('mouseenter',stop);
- track.addEventListener('mouseleave',resume);
- track.addEventListener('focusin',stop);
- track.addEventListener('focusout',event=>{
-   if(!track.contains(event.relatedTarget))resume();
+ const viewport=track.parentElement;
+ viewport.addEventListener('mouseenter',stop);
+ viewport.addEventListener('mouseleave',resume);
+ viewport.addEventListener('focusin',stop);
+ viewport.addEventListener('focusout',event=>{
+   if(!viewport.contains(event.relatedTarget))resume();
  });
- track.addEventListener('pointerdown',stop,{passive:true});
- track.addEventListener('touchend',()=>setTimeout(resume,1800),{passive:true});
+ viewport.addEventListener('pointerdown',stop,{passive:true});
+ viewport.addEventListener('touchend',()=>setTimeout(resume,1800),{passive:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume();});
  window.addEventListener('resize',render);
  render();

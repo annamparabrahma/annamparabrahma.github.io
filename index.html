@@ -337,6 +337,14 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
  .site-brand-tag{font-size:9px;letter-spacing:.2px;margin-top:5px}
  .site-menu-toggle{font-size:13px;padding:8px 10px}
 }
+
+/* Customer reviews */
+.reviews{background:var(--paper)}
+.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.review-card{margin:0;padding:26px 28px;background:#fffdf8;border:1px solid var(--line);border-left:3px solid var(--gold);color:var(--muted);font-size:14px;line-height:1.85}
+.review-card p{margin:0}
+@media(max-width:650px){.review-grid{grid-template-columns:1fr}.review-card{padding:22px}}
+
 </style>
 </head>
 <body>
@@ -564,6 +572,25 @@ Discuss Your Catering Requirements ↗
     </div>
   </div>
 </section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-top">
+      <div>
+        <div class="eyebrow">Customer Reviews</div>
+        <h2>Words from those we’ve served.</h2>
+      </div>
+    </div>
+    <div class="review-grid">
+      <blockquote class="review-card"><p>Absolutely loved the homemade food! It was fresh, delicious, and prepared with great care. The taste was just like home-cooked food, with perfect spices and quality ingredients. Truly satisfying and worth recommending. Highly recommended for anyone who loves healthy and tasty homemade food</p></blockquote>
+      <blockquote class="review-card"><p>⭐⭐⭐⭐⭐<br>Absolutely loved the food from Annam Parabrahma Aaharam Cloud Kitchen! The food was delicious, fresh, and prepared with great care. The authentic taste, quality, and homely flavours made the experience truly special. Excellent packaging and timely delivery too. You can really feel the love and dedication in every bite.<br><br>Highly recommended for anyone looking for tasty, hygienic, and authentic homemade food. Will definitely order again! ❤️</p></blockquote>
+      <blockquote class="review-card"><p>As an NRI visiting Hyderabad, finding clean, freshly made traditional sweets and savouries to enjoy with family—and pack for the flight back—is always a priority. Annam Parabrahma Aaharam exceeded expectations! Their Bellam Gavvalu and Kajjikayalu were super fresh, not overly sweet, and packed neatly. You can tell everything is made to order rather than sitting on a shelf. Highly recommend pre-ordering from them!</p></blockquote>
+      <blockquote class="review-card"><p>Had a wonderful experience with Annam Parabrahma Aaharam! The food was fresh, delicious and prepared with great care. The traditional flavours, quality and hygiene really stood out. Their service was also thoughtful and professional. A great choice for vegetarian catering and family occasions. Highly recommended.</p></blockquote>
+      <blockquote class="review-card"><p>Ordered for my parents 25th anniversary function, amazing food. Everyone was so satisfied with the taste and flavour. Will definitely get their services again.</p></blockquote>
+    </div>
+  </div>
+</section>
+
 <section class="story" id="story">
   <div class="wrap story-grid">
     <div>

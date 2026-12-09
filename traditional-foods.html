@@ -1053,7 +1053,7 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
   const floatingItems=document.getElementById('floating-enquiry-items');
   const floatingTotal=document.getElementById('floating-enquiry-total');
   const total=Array.from(selections.values()).reduce((sum,item)=>sum+Number(item.price||0),0);
-  if(floatingTotal)floatingTotal.innerHTML='<span>Estimated Total</span><strong>'+money(total)+'</strong>';
+  if(floatingTotal){const hasUnpriced=Array.from(selections.values()).some(item=>item.price===null);floatingTotal.innerHTML='<span>Estimated Total</span><strong>'+(hasUnpriced?'To be confirmed':money(total))+'</strong>';}
   if(floating&&floatingCount){
    floating.classList.toggle('is-visible',selections.size>0);
    floatingCount.textContent=selections.size+' '+(selections.size===1?'item':'items')+' selected';

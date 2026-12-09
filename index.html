@@ -346,26 +346,40 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 @media(max-width:650px){.review-grid{grid-template-columns:1fr}.review-card{padding:22px}}
 
 
-/* Rounded, horizontally scrollable customer review carousel */
-.reviews{background:#f0eadf;overflow:hidden}
-.reviews .section-top{align-items:end}
-.reviews .section-top p{margin-top:12px}
+/* APA premium editorial customer review carousel */
+.reviews{position:relative;background:linear-gradient(145deg,#182b22 0%,#20392b 58%,#294735 100%);color:#f4efe4;overflow:hidden}
+.reviews:before{content:"";position:absolute;inset:18px;border:1px solid rgba(199,166,106,.22);pointer-events:none}
+.reviews .wrap{position:relative;z-index:1}
+.reviews .eyebrow{color:#d8be86;letter-spacing:2.8px}
+.reviews .section-top h2{color:#fbf7ee}
+.reviews .section-top p{color:#d1d8cf;margin-top:14px;max-width:480px}
+.reviews .section-top{align-items:end;margin-bottom:34px}
 .review-controls{display:flex;gap:10px;flex-shrink:0}
-.review-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--forest);font-size:22px;cursor:pointer;transition:background .2s,color .2s}
-.review-arrow:hover{background:var(--forest);color:var(--cream)}
-.review-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 22px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.review-track::-webkit-scrollbar{height:6px}
-.review-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
-.review-card{flex:0 0 min(440px, calc(50% - 9px));min-width:0;min-height:330px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;margin:0;padding:30px 32px;background:#fffdf8;border:1px solid rgba(24,43,34,.12);border-radius:28px;box-shadow:0 10px 28px rgba(24,43,34,.06);color:var(--muted);font-size:14px;line-height:1.85}
-.review-card p{margin:18px 0 22px;flex:1}
-.review-card footer{width:100%;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--forest);background:transparent;border-radius:0}
-.review-source{display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;font-size:10px;line-height:1.3;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
-.review-source.google{background:#e7eee6;color:#294735}
-.review-source.whatsapp{background:#e8f1e7;color:#236b42}
-.review-progress{height:3px;background:rgba(24,43,34,.12);border-radius:8px;overflow:hidden;margin-top:18px}
-.review-progress span{display:block;width:12.5%;height:100%;background:var(--gold);border-radius:8px;transition:width .2s}
-.review-hint{text-align:center;color:var(--muted);font-size:11px;margin:12px 0 0}
-@media(max-width:650px){.reviews .section-top{display:flex;align-items:end;gap:14px}.review-controls{gap:7px}.review-arrow{width:38px;height:38px}.review-card{flex-basis:88%;min-height:360px;padding:25px 24px}.review-track{gap:12px}}
+.review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.review-arrow:hover{background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
+.review-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 3px 26px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c7a66a rgba(244,239,228,.12)}
+.review-track::-webkit-scrollbar{height:5px}
+.review-track::-webkit-scrollbar-track{background:rgba(244,239,228,.12);border-radius:10px}
+.review-track::-webkit-scrollbar-thumb{background:#c7a66a;border-radius:10px}
+.review-card{position:relative;flex:0 0 min(450px,calc(50% - 10px));min-width:0;min-height:355px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;margin:0;padding:34px 34px 28px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:26px;box-shadow:0 18px 42px rgba(0,0,0,.16);color:#465148;font-size:14px;line-height:1.9}
+.review-card:before{content:"“";position:absolute;top:20px;right:28px;font-family:Georgia,serif;font-size:74px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
+.review-card p{position:relative;margin:23px 0 25px;flex:1;font-size:14px;line-height:1.9}
+.review-card footer{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid rgba(24,43,34,.15);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.5px;color:#20392b;background:transparent;border-radius:0}
+.review-source{position:relative;z-index:1;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;font-size:9px;line-height:1.3;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.review-source.google{background:#e4eadf;color:#294735;border:1px solid rgba(41,71,53,.12)}
+.review-progress{height:2px;background:rgba(244,239,228,.2);border-radius:10px;overflow:hidden;margin-top:17px}
+.review-progress span{display:block;width:20%;height:100%;background:#c7a66a;border-radius:10px;transition:width .2s}
+.review-hint{text-align:center;color:#d1d8cf;font-size:11px;letter-spacing:.35px;margin:14px 0 0}
+@media(max-width:650px){
+ .reviews:before{inset:9px}
+ .reviews .section-top{display:flex;align-items:end;gap:12px}
+ .reviews .section-top h2{font-size:36px}
+ .review-controls{gap:7px}
+ .review-arrow{width:39px;height:39px}
+ .review-card{flex-basis:88%;min-height:390px;padding:29px 25px 24px;border-radius:23px}
+ .review-card p{font-size:13px;line-height:1.85}
+ .review-track{gap:13px;padding-bottom:22px}
+}
 @media(prefers-reduced-motion:reduce){.review-track{scroll-behavior:auto}}
 
 </style>
@@ -600,9 +614,9 @@ Discuss Your Catering Requirements ↗
   <div class="wrap">
     <div class="section-top">
       <div>
-        <div class="eyebrow">Customer Reviews & Messages</div>
+        <div class="eyebrow">Customer Reviews</div>
         <h2>Words from those we’ve served.</h2>
-        <p>Every message means a lot to us. Here are a few words shared by our customers.</p>
+        <p>A few words from customers who have experienced our food and service.</p>
       </div>
       <div class="review-controls" aria-label="Review carousel controls">
         <button class="review-arrow" type="button" data-review-direction="-1" aria-label="Previous reviews">←</button>
@@ -635,24 +649,10 @@ Discuss Your Catering Requirements ↗
         <p>Ordered for my parents 25th anniversary function, amazing food. Everyone was so satisfied with the taste and flavour. Will definitely get their services again.</p>
         <footer>Hari Teja</footer>
       </blockquote>
-      <blockquote class="review-card">
-        <span class="review-source whatsapp">WhatsApp Feedback</span>
-        <p>Today, I ordered food and I must say it was excellent! The food was very hygienic, delicious, and truly felt like homemade food. Thank you for your wonderful intention and commitment to serving quality food. I am genuinely happy that we have such a wonderful food service within our community. Your efforts to provide good, hygienic, and homely food are truly appreciated. Annadata Sukhibhava! 🙏 May God bless you with good health, happiness, and continued success. Thanks once again!</p>
-        <footer>Kameswara Sharma</footer>
-      </blockquote>
-      <blockquote class="review-card">
-        <span class="review-source whatsapp">WhatsApp Feedback</span>
-        <p>The recipe(GUTHI VANKAYA DUM BIRYANI) was absolutely amazing! Everyone who tasted it loved it and appreciated the taste. They even specifically requested that we include this recipe the next time we order. They loved it that much! Everyone enjoyed every single item. The food was prepared with excellent quality and care. We are extremely happy with the overall experience. We will definitely be ordering from you again next time. Thank you for the wonderful food! ❤️</p>
-        <footer>Sindhuja</footer>
-      </blockquote>
-      <blockquote class="review-card">
-        <span class="review-source whatsapp">WhatsApp Feedback</span>
-        <p>Ordered thrice in this week ..<br>Yesterday’s karappusa is great too..😋<br>Today we ordered dinner for 10 guests..<br>The Vegetable Kurma and Rajma Masala were absolutely delicious! The quality was excellent, and the Rajma Masala was especially wonderful. The Phulkas were so soft, and every item was equally good. Even though we informed you at the last minute, you managed to prepare everything so perfectly and deliver it on time. Really appreciate your effort and service.</p>
-        <footer>Sindhuja</footer>
-      </blockquote>
+
     </div>
     <div class="review-progress" aria-hidden="true"><span></span></div>
-    <p class="review-hint">Swipe or scroll to read more customer experiences.</p>
+    <p class="review-hint">Swipe to read each complete customer review.</p>
   </div>
 </section>
 
@@ -804,13 +804,13 @@ Discuss Your Catering Requirements ↗
  const update=()=>{
    const max=track.scrollWidth-track.clientWidth;
    const ratio=max>0?track.scrollLeft/max:1;
-   if(progress)progress.style.width=(12.5+ratio*87.5)+'%';
+   if(progress)progress.style.width=(20+ratio*80)+'%';
  };
  document.querySelectorAll('[data-review-direction]').forEach(button=>{
    button.addEventListener('click',()=>{
      const direction=Number(button.getAttribute('data-review-direction'));
      const card=cards[0];
-     const gap=18;
+     const gap=20;
      track.scrollBy({left:direction*(card.getBoundingClientRect().width+gap),behavior:'smooth'});
    });
  });

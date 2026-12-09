@@ -357,13 +357,13 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 .review-controls{display:flex;gap:10px;flex-shrink:0}
 .review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
 .review-arrow:hover{background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
-.review-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px 3px 26px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c7a66a rgba(244,239,228,.12)}
-.review-track::-webkit-scrollbar{height:5px}
+.review-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 3px 18px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c7a66a rgba(244,239,228,.12)}
+.review-track::-webkit-scrollbar{height:4px}
 .review-track::-webkit-scrollbar-track{background:rgba(244,239,228,.12);border-radius:10px}
 .review-track::-webkit-scrollbar-thumb{background:#c7a66a;border-radius:10px}
-.review-card{position:relative;flex:0 0 min(450px,calc(50% - 10px));min-width:0;min-height:355px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;margin:0;padding:34px 34px 28px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:26px;box-shadow:0 18px 42px rgba(0,0,0,.16);color:#465148;font-size:14px;line-height:1.9}
-.review-card:before{content:"“";position:absolute;top:20px;right:28px;font-family:Georgia,serif;font-size:74px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
-.review-card p{position:relative;margin:23px 0 25px;flex:1;font-size:14px;line-height:1.9}
+.review-card{position:relative;flex:0 0 min(420px,calc(50% - 8px));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
+.review-card:before{content:"“";position:absolute;top:14px;right:22px;font-family:Georgia,serif;font-size:66px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
+.review-card p{position:relative;margin:17px 0 18px;flex:1;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .review-card footer{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid rgba(24,43,34,.15);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.5px;color:#20392b;background:transparent;border-radius:0}
 .review-source{position:relative;z-index:1;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;font-size:9px;line-height:1.3;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .review-source.google{background:#e4eadf;color:#294735;border:1px solid rgba(41,71,53,.12)}
@@ -376,9 +376,9 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
  .reviews .section-top h2{font-size:36px}
  .review-controls{gap:7px}
  .review-arrow{width:39px;height:39px}
- .review-card{flex-basis:88%;min-height:390px;padding:29px 25px 24px;border-radius:23px}
- .review-card p{font-size:13px;line-height:1.85}
- .review-track{gap:13px;padding-bottom:22px}
+ .review-card{flex-basis:88%;min-height:280px;padding:23px 22px 20px;border-radius:20px}
+ .review-card p{font-size:12.5px;line-height:1.65}
+ .review-track{gap:12px;padding-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){.review-track{scroll-behavior:auto}}
 
@@ -834,48 +834,102 @@ Discuss Your Catering Requirements ↗
 (function(){
  const track=document.getElementById('reviewTrack');
  if(!track)return;
- const cards=Array.from(track.querySelectorAll('.review-card'));
+ const originalCards=Array.from(track.querySelectorAll('.review-card'));
  const progress=document.querySelector('.review-progress span');
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(originalCards.length<2)return;
+
+ // Append enough leading cards to let the final review flow into the first seamlessly.
+ originalCards.slice(0,2).forEach(card=>{
+   const clone=card.cloneNode(true);
+   clone.setAttribute('aria-hidden','true');
+   clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+   track.appendChild(clone);
+ });
+
+ let index=0;
  let paused=false;
  let timer=null;
- const step=()=>cards[0].getBoundingClientRect().width+20;
+ let resetTimer=null;
+ const gap=()=>parseFloat(getComputedStyle(track).columnGap)||16;
+ const step=()=>originalCards[0].getBoundingClientRect().width+gap();
  const update=()=>{
-   const max=track.scrollWidth-track.clientWidth;
-   const ratio=max>0?track.scrollLeft/max:1;
-   if(progress)progress.style.width=(100/cards.length+ratio*(100-100/cards.length))+'%';
+   if(progress)progress.style.width=(Math.min(index,originalCards.length)/originalCards.length*100)+'%';
  };
- const pause=()=>{paused=true;if(timer){clearInterval(timer);timer=null;}};
- const resume=()=>{paused=false;start();};
+ const stop=()=>{
+   paused=true;
+   if(timer){clearInterval(timer);timer=null;}
+   if(resetTimer){clearTimeout(resetTimer);resetTimer=null;}
+ };
+ const moveTo=(next,behavior)=>{
+   track.scrollTo({left:next*step(),behavior:behavior});
+ };
  const advance=()=>{
-   if(paused||document.hidden||!cards.length)return;
-   const max=track.scrollWidth-track.clientWidth;
-   if(track.scrollLeft>=max-8){
-     track.scrollTo({left:0,behavior:reducedMotion?'auto':'smooth'});
-   }else{
-     track.scrollBy({left:step(),behavior:reducedMotion?'auto':'smooth'});
+   if(paused||document.hidden)return;
+   index+=1;
+   moveTo(index,reducedMotion?'auto':'smooth');
+   update();
+   if(index===originalCards.length){
+     // Let the cloned first review finish sliding into view, then jump back invisibly.
+     resetTimer=setTimeout(()=>{
+       track.style.scrollBehavior='auto';
+       track.scrollLeft=0;
+       index=0;
+       update();
+       requestAnimationFrame(()=>{track.style.scrollBehavior='';});
+       resetTimer=null;
+     },reducedMotion?50:650);
    }
  };
  const start=()=>{
    if(reducedMotion||timer||paused)return;
-   timer=setInterval(advance,4800);
+   timer=setInterval(advance,4200);
+ };
+ const resume=()=>{
+   if(resetTimer){
+     clearTimeout(resetTimer);
+     resetTimer=null;
+     track.style.scrollBehavior='auto';
+     track.scrollLeft=0;
+     index=0;
+     update();
+     requestAnimationFrame(()=>{track.style.scrollBehavior='';});
+   }
+   paused=false;
+   start();
  };
  document.querySelectorAll('[data-review-direction]').forEach(button=>{
    button.addEventListener('click',()=>{
-     pause();
+     stop();
      const direction=Number(button.getAttribute('data-review-direction'));
-     track.scrollBy({left:direction*step(),behavior:reducedMotion?'auto':'smooth'});
+     index=Math.max(0,Math.min(originalCards.length-1,index+direction));
+     moveTo(index,reducedMotion?'auto':'smooth');
+     update();
+     // Manual navigation resumes automatically after a short reading pause.
+     resetTimer=setTimeout(()=>{resetTimer=null;paused=false;start();},5000);
    });
  });
- track.addEventListener('mouseenter',pause);
+ track.addEventListener('mouseenter',stop);
  track.addEventListener('mouseleave',resume);
- track.addEventListener('focusin',pause);
- track.addEventListener('focusout',resume);
- track.addEventListener('pointerdown',pause,{passive:true});
- track.addEventListener('touchend',()=>{setTimeout(resume,3500);},{passive:true});
- track.addEventListener('scroll',update,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume();});
- window.addEventListener('resize',update);
+ track.addEventListener('focusin',stop);
+ track.addEventListener('focusout',event=>{
+   if(!track.contains(event.relatedTarget))resume();
+ });
+ track.addEventListener('pointerdown',stop,{passive:true});
+ track.addEventListener('touchend',()=>{setTimeout(resume,2200);},{passive:true});
+ track.addEventListener('scroll',()=>{
+   if(!paused){
+     const position=Math.round(track.scrollLeft/step());
+     if(position<originalCards.length)index=position;
+     update();
+   }
+ },{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume();});
+ window.addEventListener('resize',()=>{
+   track.style.scrollBehavior='auto';
+   track.scrollLeft=index*step();
+   requestAnimationFrame(()=>{track.style.scrollBehavior='';});
+ });
  update();
  start();
 })();

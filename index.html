@@ -354,12 +354,13 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 .reviews .section-top h2{color:#fbf7ee}
 .reviews .section-top p{color:#d1d8cf;margin-top:14px;max-width:480px}
 .reviews .section-top{align-items:end;margin-bottom:34px}
-.review-controls{display:flex;gap:10px;flex-shrink:0}
-.review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
-.review-arrow:hover{background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
-.review-viewport{width:100%;overflow:hidden;padding:8px 3px 18px}
-.review-track{display:flex;width:max-content;gap:16px;overflow:visible;padding:0;will-change:transform;transition:transform .7s ease}
-.review-card{position:relative;flex:0 0 min(420px,calc((min(100vw - 60px,1180px) - 16px)/2));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:none;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
+.review-stage{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:14px}
+.review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s,opacity .25s}
+.review-arrow:hover:not(:disabled){background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
+.review-arrow:disabled{opacity:.3;cursor:default}
+.review-viewport{width:100%;min-width:0;overflow:hidden;padding:8px 3px 18px}
+.review-track{display:flex;width:max-content;gap:16px;overflow:visible;padding:0;will-change:transform;transition:transform .55s ease}
+.review-card{position:relative;flex:0 0 min(420px,calc((100vw - 180px)/2));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:none;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
 .review-card:before{content:"“";position:absolute;top:14px;right:22px;font-family:Georgia,serif;font-size:66px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
 .review-card p{position:relative;margin:17px 0 18px;flex:1;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .review-card footer{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid rgba(24,43,34,.15);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.5px;color:#20392b;background:transparent;border-radius:0}
@@ -372,13 +373,12 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
  .reviews:before{inset:9px}
  .reviews .section-top{display:flex;align-items:end;gap:12px}
  .reviews .section-top h2{font-size:36px}
- .review-controls{gap:7px}
- .review-arrow{width:39px;height:39px}
- .review-card{flex-basis:88%;min-height:280px;padding:23px 22px 20px;border-radius:20px}
+ .review-stage{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px}
+ .review-arrow{width:34px;height:34px;font-size:18px}
+ .review-card{flex-basis:76vw;min-height:280px;padding:23px 22px 20px;border-radius:20px}
  .review-card p{font-size:12.5px;line-height:1.65}
  .review-viewport{padding:8px 3px 16px}
  .review-track{gap:12px}
- .review-card{flex-basis:88vw}
 }
 @media(prefers-reduced-motion:reduce){.review-track{scroll-behavior:auto}}
 
@@ -627,13 +627,11 @@ Discuss Your Catering Requirements ↗
         <h2>Words from those we’ve served.</h2>
         <p>A few words from customers who have experienced our food and service.</p>
       </div>
-      <div class="review-controls" aria-label="Review carousel controls">
-        <button class="review-arrow" type="button" data-review-direction="-1" aria-label="Previous reviews">←</button>
-        <button class="review-arrow" type="button" data-review-direction="1" aria-label="Next reviews">→</button>
-      </div>
     </div>
-    <div class="review-viewport">
-    <div class="review-track" id="reviewTrack" tabindex="0" aria-label="Customer reviews and WhatsApp feedback. Scroll horizontally to read each complete message.">
+    <div class="review-stage">
+      <button class="review-arrow review-side-arrow" type="button" data-review-direction="-1" aria-label="Previous reviews" disabled>←</button>
+      <div class="review-viewport">
+    <div class="review-track" id="reviewTrack" aria-label="Customer reviews and WhatsApp feedback. Use the arrows to browse.">
       <blockquote class="review-card">
         <span class="review-source google">Google Review</span>
         <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -687,6 +685,8 @@ Discuss Your Catering Requirements ↗
       </blockquote>
 
     </div>
+      </div>
+      <button class="review-arrow review-side-arrow" type="button" data-review-direction="1" aria-label="Next reviews">→</button>
     </div>
     <div class="review-progress" aria-hidden="true"><span></span></div>
     <p class="review-hint">Swipe to read all Google reviews and WhatsApp customer messages.</p>
@@ -836,75 +836,31 @@ Discuss Your Catering Requirements ↗
 (function(){
  const track=document.getElementById('reviewTrack');
  if(!track)return;
- const originals=Array.from(track.querySelectorAll('.review-card'));
+ const cards=Array.from(track.querySelectorAll('.review-card'));
  const progress=document.querySelector('.review-progress span');
- if(originals.length<2)return;
+ const buttons=Array.from(document.querySelectorAll('[data-review-direction]'));
+ if(!cards.length)return;
 
- // Add only one invisible hand-off card. It is the first review repeated at the loop boundary, not an extra customer review.
- originals.slice(0,1).forEach(card=>{
-   const clone=card.cloneNode(true);
-   clone.setAttribute('aria-hidden','true');
-   clone.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-   track.appendChild(clone);
- });
-
- let index=0, paused=false, timer=null, resetPending=false;
+ let index=0;
  const gap=()=>parseFloat(getComputedStyle(track).gap)||16;
- const step=()=>originals[0].getBoundingClientRect().width+gap();
+ const step=()=>cards[0].getBoundingClientRect().width+gap();
  const render=()=>{
    track.style.transform='translate3d('+(-index*step())+'px,0,0)';
-   if(progress)progress.style.width=(Math.min(index,originals.length)/originals.length*100)+'%';
- };
- const advance=()=>{
-   if(paused||document.hidden)return;
-   index++;
-   resetPending=index===originals.length;
-   render();
- };
- const start=()=>{
-   if(timer||paused)return;
-   timer=setInterval(advance,5000);
- };
- const stop=()=>{
-   paused=true;
-   if(timer){clearInterval(timer);timer=null;}
- };
- const resume=()=>{
-   paused=false;
-   start();
- };
- track.addEventListener('transitionend',event=>{
-   if(event.propertyName!=='transform'||!resetPending)return;
-   track.style.transition='none';
-   index=0;
-   resetPending=false;
-   render();
-   track.offsetHeight;
-   track.style.transition='';
- });
- document.querySelectorAll('[data-review-direction]').forEach(button=>{
-   button.addEventListener('click',()=>{
-     stop();
-     resetPending=false;
+   if(progress)progress.style.width=((index+1)/cards.length*100)+'%';
+   buttons.forEach(button=>{
      const direction=Number(button.getAttribute('data-review-direction'));
-     index=(index+direction+originals.length)%originals.length;
+     button.disabled=direction<0?index===0:index>=cards.length-1;
+   });
+ };
+ buttons.forEach(button=>{
+   button.addEventListener('click',()=>{
+     const direction=Number(button.getAttribute('data-review-direction'));
+     index=Math.max(0,Math.min(cards.length-1,index+direction));
      render();
-     setTimeout(resume,3500);
    });
  });
- const viewport=track.parentElement;
- viewport.addEventListener('mouseenter',stop);
- viewport.addEventListener('mouseleave',resume);
- viewport.addEventListener('focusin',stop);
- viewport.addEventListener('focusout',event=>{
-   if(!viewport.contains(event.relatedTarget))resume();
- });
- viewport.addEventListener('pointerdown',stop,{passive:true});
- viewport.addEventListener('touchend',()=>setTimeout(resume,1800),{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else resume();});
  window.addEventListener('resize',render);
  render();
- start();
 })();
 
 </script>

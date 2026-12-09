@@ -357,8 +357,9 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
 .review-controls{display:flex;gap:10px;flex-shrink:0}
 .review-arrow{width:46px;height:46px;border-radius:50%;border:1px solid rgba(199,166,106,.72);background:rgba(244,239,228,.06);color:#f4efe4;font-size:21px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
 .review-arrow:hover{background:#c7a66a;color:#182b22;border-color:#c7a66a;transform:translateY(-2px)}
-.review-track{display:flex;gap:16px;overflow:hidden;padding:8px 3px 18px;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;will-change:transform;transition:transform .7s ease}
-.review-card{position:relative;flex:0 0 min(420px,calc(50% - 8px));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:none;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
+.review-viewport{width:100%;overflow:hidden;padding:8px 3px 18px}
+.review-track{display:flex;width:max-content;gap:16px;overflow:visible;padding:0;will-change:transform;transition:transform .7s ease}
+.review-card{position:relative;flex:0 0 min(420px,calc((min(100vw - 60px,1180px) - 16px)/2));min-width:0;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:none;margin:0;padding:25px 27px 22px;background:linear-gradient(155deg,#fffdf8 0%,#f2ecdf 100%);border:1px solid rgba(199,166,106,.65);border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.14);color:#465148;font-size:13px;line-height:1.65}
 .review-card:before{content:"“";position:absolute;top:14px;right:22px;font-family:Georgia,serif;font-size:66px;line-height:1;color:rgba(199,166,106,.36);pointer-events:none}
 .review-card p{position:relative;margin:17px 0 18px;flex:1;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .review-card footer{width:100%;margin-top:auto;padding-top:16px;border-top:1px solid rgba(24,43,34,.15);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.5px;color:#20392b;background:transparent;border-radius:0}
@@ -375,7 +376,9 @@ section{padding:92px 0}.section-top{display:flex;align-items:end;justify-content
  .review-arrow{width:39px;height:39px}
  .review-card{flex-basis:88%;min-height:280px;padding:23px 22px 20px;border-radius:20px}
  .review-card p{font-size:12.5px;line-height:1.65}
- .review-track{gap:12px;padding-bottom:16px}
+ .review-viewport{padding:8px 3px 16px}
+ .review-track{gap:12px}
+ .review-card{flex-basis:88vw}
 }
 @media(prefers-reduced-motion:reduce){.review-track{scroll-behavior:auto}}
 
@@ -629,6 +632,7 @@ Discuss Your Catering Requirements ↗
         <button class="review-arrow" type="button" data-review-direction="1" aria-label="Next reviews">→</button>
       </div>
     </div>
+    <div class="review-viewport">
     <div class="review-track" id="reviewTrack" tabindex="0" aria-label="Customer reviews and WhatsApp feedback. Scroll horizontally to read each complete message.">
       <blockquote class="review-card">
         <span class="review-source google">Google Review</span>
@@ -682,6 +686,7 @@ Discuss Your Catering Requirements ↗
         <footer>Sindhuja</footer>
       </blockquote>
 
+    </div>
     </div>
     <div class="review-progress" aria-hidden="true"><span></span></div>
     <p class="review-hint">Swipe to read all Google reviews and WhatsApp customer messages.</p>

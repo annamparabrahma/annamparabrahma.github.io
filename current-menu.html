@@ -303,6 +303,61 @@ footer a{color:var(--gold)}
  .site-brand-tag{font-size:9px;letter-spacing:.2px;margin-top:5px}
  .site-menu-toggle{font-size:13px;padding:8px 10px}
 }
+
+:root{--forest:#173c2d;--forest2:#0e2b20;--gold:#9b7840;--ivory:#f8f3e9;--paper:#fffdf8;--ink:#202a23;--muted:#687168;--line:#e6ddcc;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}a{color:inherit}img{max-width:100%}.container{width:min(1240px,calc(100% - 48px));margin:auto}
+.navbar{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.96);backdrop-filter:blur(14px);border-bottom:1px solid #e8dfcf}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--forest);font:600 17px var(--serif);letter-spacing:-.2px}.brand img{width:44px;height:44px;object-fit:contain}.nav-actions{display:flex;align-items:center;gap:28px}.back{font-size:13px;text-decoration:none;color:#465349}.nav-cta{background:var(--forest);color:white;text-decoration:none;padding:12px 19px;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+/* cinematic editorial hero */
+.hero{position:relative;isolation:isolate;min-height:650px;display:flex;align-items:center;color:white;overflow:hidden;background:#102d21 url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=65') center 54%/cover no-repeat}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,34,24,.96) 0%,rgba(9,34,24,.84) 36%,rgba(9,34,24,.2) 74%,rgba(9,34,24,.1) 100%)}.hero:after{content:'ANNAM  •  PARABRAHMA  •  AAHARAM';position:absolute;right:28px;bottom:25px;color:#fff8e8;font-size:10px;letter-spacing:4px;writing-mode:vertical-rl;opacity:.85}.hero .container{padding:95px 0 90px}.hero .eyebrow,.section-heading .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font:400 clamp(54px,8vw,108px)/.98 var(--serif);letter-spacing:-3px;max-width:850px;margin:25px 0 22px}.hero h1 em{color:#e1c68e;font-weight:400}.hero .tag{font:italic 20px var(--serif);color:#f1dfb8;margin:0 0 14px}.hero p:not(.tag){max-width:510px;color:#f4f1e8;font-size:15px}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}.hero-enquire{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--forest2);padding:14px 20px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:1px solid var(--gold)}.hero-enquire:hover{background:#f1dfb8;border-color:#f1dfb8}.hero-menu-link{color:#fff;text-decoration:none;font-size:12px;border-bottom:1px solid #ffffff90;padding:5px 0}.jump{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;max-width:700px}.jump a{border:1px solid #ffffff62;padding:9px 13px;text-decoration:none;font-size:11px;letter-spacing:.4px;color:#fff;background:#ffffff08}.jump a:hover{background:var(--gold);color:var(--forest);border-color:var(--gold)}
+/* editorial intro strip */
+.hero-intro{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;padding:50px 0 54px;border-bottom:1px solid var(--line)}.hero-intro h2{font:400 clamp(30px,4vw,47px)/1.12 var(--serif);color:var(--forest);margin:0}.hero-intro p{max-width:570px;color:var(--muted);font-size:14px}.hero-intro .smallcap{color:#73552f;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+section.menu-section{padding:92px 0;border-bottom:1px solid var(--line)}.section-heading{margin-bottom:34px;max-width:760px}.section-heading h2{font:400 clamp(36px,5vw,62px)/1.05 var(--serif);letter-spacing:-1.5px;color:var(--forest);margin:12px 0}.section-heading p{color:var(--muted);max-width:680px;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.card{background:transparent;border:0;border-radius:0;padding:32px 38px 35px 0;box-shadow:none;position:relative}.card+ .card{border-left:1px solid var(--line);padding-left:38px;padding-right:0}.card h3{font:500 31px/1.15 var(--serif);color:var(--forest);margin:0 0 10px}.card p{color:var(--muted);font-size:13px}.pill-list{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.pill{display:inline-block;background:transparent;border:1px solid #d9c7a2;border-radius:0;padding:7px 10px;font-size:12px;color:var(--forest)}.menu-items{padding-left:18px;margin:17px 0 0;font-size:13px;color:#343e36}.menu-items li{padding:4px 0}.menu-items li::marker{color:var(--gold)}.cta{display:inline-flex;align-items:center;gap:15px;margin-top:18px;background:var(--forest);color:white;text-decoration:none;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:14px 20px;border:1px solid var(--forest)}.cta:hover{background:var(--gold);color:var(--forest);border-color:var(--gold)}
+/* enquiry becomes a bold side-by-side editorial panel */
+.order-panel{margin-top:48px;padding:clamp(25px,5vw,54px);background:var(--forest);color:white;position:relative;overflow:hidden}.order-panel:after{content:'ENQUIRE';position:absolute;right:-10px;top:-34px;font:700 clamp(65px,12vw,150px) var(--serif);color:#ffffff08;pointer-events:none}.order-panel h3{font:400 clamp(30px,4vw,45px)/1.1 var(--serif);color:#f6e9cb;margin:0 0 8px;position:relative}.order-panel>p{color:#e2e8df;max-width:680px;font-size:14px;position:relative}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;position:relative}.form-grid label{display:block;font-size:11px;letter-spacing:.4px;color:#f0dfbb}.form-grid input,.form-grid select,.form-grid textarea{display:block;width:100%;margin-top:6px;border:1px solid #ffffff40;border-radius:0;padding:13px 14px;font:14px var(--sans);background:#ffffff0d;color:white;outline:none}.form-grid input::placeholder,.form-grid textarea::placeholder{color:#d4dcd4}.form-grid select option{color:#1e2b23}.form-grid textarea{min-height:100px;resize:vertical}.form-grid .full{grid-column:1/-1}.form-submit{cursor:pointer;font:700 11px var(--sans);letter-spacing:1px;text-transform:uppercase}.form-hint{font-size:11px;color:#d2dfd2;margin-top:9px}.note{background:#f2ecdf;border-left:3px solid var(--gold);padding:16px 19px;margin-top:22px;color:#4b584d;font-size:12px}
+/* pantry sections: typographic catalogue, not repeated cards */
+.list-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.list-card{padding:27px 26px 28px 0;border:0;border-radius:0;background:transparent}.list-card+.list-card{border-left:1px solid var(--line);padding-left:26px}.list-card h3{font:500 22px/1.2 var(--serif);color:var(--forest);margin:0 0 15px}.list-card ul{list-style:none;padding:0;margin:0}.list-card li{padding:7px 0;border-bottom:1px solid #eee8dc;font-size:12px;color:#4c564d}.list-card li:last-child{border:0}.list-card li:before{content:'—';color:#b18b4c;margin-right:9px}.pricing{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.pricing article{padding:28px 35px 28px 0}.pricing article+article{border-left:1px solid var(--line);padding-left:35px;padding-right:0}.pricing h3{font:500 24px var(--serif);color:var(--forest);margin:0 0 8px}.pricing p{font-size:13px;color:var(--muted)}
+footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .container{display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}footer strong{font:500 24px var(--serif);color:#f0dfbb}footer p{font-size:11px;color:#d7dfd6}footer a{color:#e2c78e}.float{position:fixed;right:22px;bottom:22px;background:#1f7a4a;color:white;text-decoration:none;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;font-size:25px;box-shadow:0 8px 30px #0003;z-index:40}
+@media(max-width:760px){.container{width:min(100% - 30px,600px)}.nav{min-height:66px}.brand{font-size:14px}.brand img{width:36px;height:36px}.nav-actions{gap:12px}.back{display:none}.nav-cta{padding:10px 12px;font-size:10px}.hero{min-height:620px;background-position:58% center}.hero:before{background:linear-gradient(90deg,rgba(9,34,24,.94),rgba(9,34,24,.63))}.hero .container{padding:72px 0}.hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:-1.8px}.hero:after{display:none}.jump{gap:7px}.jump a{font-size:10px;padding:8px 9px}.hero-intro{grid-template-columns:1fr;gap:10px;padding:36px 0}.hero-intro h2{font-size:36px}section.menu-section{padding:60px 0}.section-heading h2{font-size:43px}.grid,.list-columns,.pricing{grid-template-columns:1fr}.card{padding:25px 0 30px}.card+.card{border-left:0;border-top:1px solid var(--line);padding:28px 0 25px}.card h3{font-size:28px}.list-card{padding:24px 0}.list-card+.list-card{border-left:0;border-top:1px solid var(--line);padding-left:0}.pricing article{padding:24px 0}.pricing article+article{border-left:0;border-top:1px solid var(--line);padding:24px 0}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.order-panel{padding:26px 20px}.order-panel:after{font-size:70px;top:-12px}footer .container{display:block}footer p{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Shared site-wide header: identical across all Aaharam pages */
+/* Shared APA header: stronger brand hierarchy, readable navigation, responsive menu */
+.site-header{position:sticky;top:0;z-index:1000;background:#F8F3E9;border-bottom:2px solid #C9A45C;box-shadow:0 4px 16px rgba(24,43,34,.07)}
+.site-header-inner{width:min(1440px,calc(100% - 64px));min-height:100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.site-brand{display:flex;align-items:center;gap:14px;flex:0 0 auto;text-decoration:none;color:#2E5D34}
+.site-brand img{width:68px;height:68px;object-fit:contain;display:block}
+.site-brand-copy{display:flex;flex-direction:column;line-height:1.15}
+.site-brand-name{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:700;color:#2E5D34;letter-spacing:.1px}
+.site-brand-tag{font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.45px;color:#704522;margin-top:7px}
+.site-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,1.5vw,24px);flex-wrap:nowrap}
+.site-nav a{font-family:'DM Sans',Arial,sans-serif;font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;color:#263b2e;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.site-nav a:hover,.site-nav a[aria-current="page"]{color:#2E5D34;border-bottom-color:#C9A45C}
+.site-nav a:last-child{background:#2E5D34;color:#F8F3E9;padding:11px 17px;border:1px solid #2E5D34;border-radius:3px}
+.site-nav a:last-child:hover{background:#704522;border-color:#704522}
+.site-menu-toggle{display:none;border:1px solid #C9A45C;background:transparent;color:#2E5D34;border-radius:3px;padding:9px 12px;font:600 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
+@media(max-width:1100px){
+ .site-header-inner{width:calc(100% - 40px);min-height:88px;flex-wrap:wrap;gap:0}
+ .site-brand img{width:60px;height:60px}
+ .site-brand-name{font-size:21px}
+ .site-menu-toggle{display:inline-flex;align-items:center;gap:8px}
+ .site-nav{display:none;order:3;width:100%;padding:8px 0 16px;align-items:stretch;flex-direction:column;gap:0}
+ .site-nav.is-open{display:flex}
+ .site-nav a{padding:13px 4px;border-bottom:1px solid #e4dccd;font-size:15px}
+ .site-nav a:last-child{margin-top:10px;text-align:center;border-radius:3px;padding:12px}
+}
+@media(max-width:600px){
+ .site-header-inner{width:calc(100% - 28px);min-height:76px}
+ .site-brand{gap:9px}
+ .site-brand img{width:49px;height:49px}
+ .site-brand-name{font-size:17px}
+ .site-brand-tag{font-size:9px;letter-spacing:.2px;margin-top:5px}
+ .site-menu-toggle{font-size:13px;padding:8px 10px}
+}
+
+/* Accessibility: darken small gold labels on light backgrounds */
+.section-heading .eyebrow{color:#73552f}
+.hero-intro .smallcap{color:#73552f}
+
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -314,6 +369,71 @@ footer a{color:var(--gold)}
     {"@type":"Question","name":"Can I choose my dishes?","acceptedAnswer":{"@type":"Answer","text":"With the 24-hour pre-order option, you can request preferred dishes or combinations, subject to feasibility and availability. Specific dishes cannot be selected for the 12-hour kitchen-availability option."}},
     {"@type":"Question","name":"Are delivery charges included?","acceptedAnswer":{"@type":"Answer","text":"Delivery charges, if applicable, are extra and are confirmed before accepting the order."}},
     {"@type":"Question","name":"Do you offer Sattvic meals?","acceptedAnswer":{"@type":"Answer","text":"Sattvic options are available on request. Please enquire in advance to discuss suitable ingredients and preparation requirements."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://annamparabrahma.com/catering-menu.html#catering-service",
+  "name": "Vegetarian Catering in Hyderabad",
+  "serviceType": "Vegetarian Catering",
+  "url": "https://annamparabrahma.com/catering-menu.html",
+"description": "Vegetarian catering in Hyderabad for family functions, poojas and celebrations, offering breakfast, lunch, dinner and customised catering packages.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Hyderabad",
+    "containedInPlace": {
+      "@type": "State",
+      "name": "Telangana"
+    }
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "Annam Parabrahma Aaharam",
+    "url": "https://annamparabrahma.com/",
+    "logo": "https://annamparabrahma.com/annam-parabrahma-full-logo.png"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you provide pure vegetarian catering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Annam Parabrahma Aaharam specialises in vegetarian catering for family gatherings, poojas, celebrations and special occasions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum guest count?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our breakfast and meal catering packages start at a minimum of 20 guests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which areas do you serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We provide vegetarian catering services across Hyderabad, Telangana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customise the catering menu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can select dishes from our menu and share your preferences. We will discuss availability and provide a customised quotation."
+      }
+    }
   ]
 }
 </script>
@@ -411,9 +531,70 @@ footer a{color:var(--gold)}
 <article class="menu-entry"><div class="menu-entry-side"><h2>Are delivery charges included?</h2></div><div class="menu-entry-main"><p class="menu-intro">Delivery charges, if applicable, are extra and will be confirmed before accepting your order.</p></div></article>
 <article class="menu-entry"><div class="menu-entry-side"><h2>Are Sattvic options available?</h2></div><div class="menu-entry-main"><p class="menu-intro">Yes, Sattvic options are available on request. Please enquire in advance so we can discuss suitable ingredients and preparation requirements.</p></div></article>
 </div></div></section>
+
+<section id="event-catering" class="catering-merged-intro" style="padding:64px 0 24px;background:var(--cream);border-top:3px solid var(--gold);text-align:center"><div class="container"><p style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#73552f;font-weight:700">For Celebrations & Gatherings</p><h2 style="font-family:var(--serif);font-size:clamp(32px,4vw,48px);font-weight:500;color:var(--forest);margin:10px 0">Event &amp; Function Catering</h2><p style="max-width:700px;margin:0 auto;color:var(--muted)">Our existing catering menus and packages.</p></div></section>
+
+<section class="hero"><div class="container"><span class="eyebrow">Vegetarian Catering · Hyderabad</span>
+<h1>Vegetarian Catering<br><em>Menus for Events &amp; Gatherings</em></h1>
+<p class="tag">Feeding The Soul, Not Just The Body</p><p>Every gathering has its own memories, traditions and reasons to come together. At Annam Parabrahma Aaharam, we believe the food served on these occasions should feel just as special.
+
+We bring the warmth of traditional home cooking to your celebrations, with homemade ghee, carefully prepared spice blends and recipes rooted in familiar flavours. From wholesome breakfasts to satisfying vegetarian meals for family functions, poojas and celebrations, every preparation is approached with care.
+
+Tell us about your occasion, your traditions and the food your guests love. We would be happy to help you put together a menu that makes everyone feel at home.</p><div class="hero-actions"><a class="hero-enquire" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20vegetarian%20catering.%20Please%20share%20the%20details." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a><a class="hero-menu-link" href="#breakfast">Explore our menus ↓</a></div><nav class="jump" aria-label="Explore the menu"><a href="#breakfast">Breakfast</a><a href="#lunch-dinner">Lunch &amp; Dinner</a></nav></div></section><section class="container hero-intro"><div><span class="smallcap">Hospitality, the traditional way</span><h2>Every Gathering<br>Deserves a Taste<br>of Tradition.</h2>
+  </div>
+  <p>From intimate family celebrations to grand occasions, we bring the warmth of traditional vegetarian cooking to your table. Explore our breakfast, lunch and dinner packages or create a personalised catering menu for your occasion.</p>
+</section>
+<section class="menu-section" id="breakfast"><div class="container"><div class="section-heading"><span class="eyebrow">Start your day</span><h2>1. Breakfast Catering</h2><p>Pure vegetarian breakfast packages for family gatherings, poojas, community events and other occasions. Minimum order: 20 guests.</p></div><div class="grid">
+<article class="card"><h3>Classic Breakfast</h3><p>A traditional breakfast with your choice of selected items.</p><div class="pill-list"><span class="pill">20–49 guests · ₹199/person</span><span class="pill">50+ guests · ₹179/person</span></div><ul class="menu-items"><li>Soft Idli</li><li>Choice of Medu Vada or Mysore Bajji</li><li>Choice of Ven Pongal or Rava Upma</li><li>Peanut Chutney and Sambar</li><li>Special Spice Podi and Pure Ghee</li><li>Choice of Tea, Filter Coffee or Plain Milk</li><li>One 250 ml packaged drinking water bottle per guest</li></ul></article>
+<article class="card"><h3>Signature Breakfast</h3><p>An expanded breakfast selection for special gatherings.</p><div class="pill-list"><span class="pill">20–49 guests · ₹299/person</span><span class="pill">50+ guests · ₹279/person</span></div><ul class="menu-items"><li>Choice of one Idli variety: Soft Idli, Thatte Idli or Mini Idli</li><li>Choice of Medu Vada or Mysore Bajji</li><li>Choice of Ven Pongal or Rava Upma</li><li>Choice of one: Classic Masala Dosa, Ghee Karam Dosa or Pesarattu</li><li>Poori with choice of curry</li><li>Two Chutneys and Sambar</li><li>Special Spice Podi and Pure Ghee</li><li>Tea, Filter Coffee and Plain Milk according to guests’ preferences</li><li>One 250 ml packaged drinking water bottle per guest</li></ul></article></div>
+<div class="order-panel" id="catering-enquiry"><h3>Build Your Breakfast</h3><p>Create a customised breakfast menu for your event. Share your details and requirements for a quotation.</p><form class="enquiry-form" onsubmit="sendEnquiry(event,'breakfast')"><div class="form-grid"><label>Full Name *<input name="name" required autocomplete="name"></label><label>Mobile Number *<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel"></label><label>Number of Guests *<input name="guests" required type="number" min="20"></label><label>Occasion<input name="occasion" placeholder="e.g. Pooja, birthday, family function"></label><label>Event Date *<input name="date" required type="date"></label><label>Event Location *<input name="location" required></label><label class="full">Additional Requirements *<textarea name="requirements" required placeholder="Preferred dishes, budget or other requirements"></textarea></label><div class="full"><button class="cta form-submit" type="submit">Send Breakfast Enquiry on WhatsApp ↗</button><p class="form-hint">WhatsApp opens with your enquiry details for you to review and send.</p></div></div></form></div></div></section>
+<section class="menu-section" id="lunch-dinner"><div class="container"><div class="section-heading"><span class="eyebrow">Meals for every gathering</span><h2>2. Lunch &amp; Dinner Catering</h2><p>The same menu structure is available for lunch and dinner. Classic and Signature catering packages require a minimum of 20 guests.</p></div>
+<div class="grid"><article class="card"><h3>Classic Meal — Lunch &amp; Dinner</h3><div class="pill-list"><span class="pill">20–49 guests · ₹279/person</span><span class="pill">50+ guests · ₹259/person</span></div><p>A traditional vegetarian meal.</p><h4>Menu varieties</h4><ul class="menu-items"><li><strong>Rice:</strong> White Rice; choose one flavoured rice — Pulihora, Lemon Rice, Vegetable Pulao, Coconut Rice, Tomato Rice, Curd Rice, Jeera Rice or Vegetable Biryani; more varieties available.</li><li><strong>Pappu / Dal:</strong> Tomato Pappu, Palakura Pappu, Mudda Pappu, Mamidikaya Pappu, Dosakaya Pappu; more varieties available.</li><li><strong>Vegetable Curry:</strong> Aloo Tomato Curry, Mixed Vegetable Curry, Gutti Vankaya Curry, Paneer Curry, Dondakaya Curry, Chana Masala; more varieties available.</li><li><strong>Vegetable Fry:</strong> Aloo Fry, Beans Fry, Dondakaya Fry, Bendakaya Fry, Cabbage Fry, Aratikaya Fry; more varieties available.</li><li><strong>Bajji &amp; Snacks:</strong> Mirchi Bajji, Cut Mirchi Bajji, Aratikaya Bajji, Bread Bajji, Aloo Bajji, Onion Bajji, Stuffed Mirchi Bajji; more varieties available.</li><li><strong>Sambar &amp; Rasam / Charu:</strong> Vegetable Sambar, Rasam, Tomato Charu, Pappu Charu, Majjiga Pulusu; more varieties available.</li><li><strong>Pachadi &amp; Pickle:</strong> Mango Pickle (Avakaya), Tomato Pachadi, Beerakaya Roti Pachadi, Dosakaya Pachadi, Gongura Pachadi, Kandi Pachadi; more varieties available.</li><li><strong>Curd:</strong> Plain Curd only.</li><li><strong>Papad:</strong> Papad only.</li><li><strong>Sweets:</strong> Semiya Payasam, Paramannam, Boondi Laddu, Poornam Boorelu, Bobbatlu, Gulab Jamun, Carrot Halwa, Rava Kesari, Double Ka Meetha, Shahi Tukda, Badam Halwa, Mango Kesari; more varieties available.</li><li>One 250 ml packaged drinking water bottle per guest.</li></ul></article>
+<article class="card"><h3>Signature Meal — Lunch &amp; Dinner</h3><div class="pill-list"><span class="pill">20–49 guests · ₹399/person</span><span class="pill">50+ guests · ₹379/person</span></div><p>An expanded vegetarian meal with the Classic Meal varieties plus the Signature selections below.</p><ul class="menu-items"><li><strong>Rice, Pappu / Dal, Vegetable Curry, Vegetable Fry, Bajji &amp; Snacks, Sambar &amp; Rasam / Charu, Pachadi &amp; Pickle, Plain Curd, Papad and Traditional Sweets:</strong> Choose from the varieties listed in the Classic Meal menu.</li><li><strong>Special Starter — choose one:</strong> Veg Manchurian, Gobi Manchurian, Veg 65, Paneer 65 or Spring Rolls. Masala Vada is not included in this selection.</li><li><strong>Indian Bread — choose one:</strong> Poori, Chapati, Phulka or Rumali Roti.</li><li><strong>Accompanying Curry — choose one:</strong> Paneer Butter Masala, Kadai Paneer, Shahi Paneer, Palak Paneer, Mixed Vegetable Curry, Chana Masala or Aloo Kurma.</li><li><strong>Special Signature Accompaniments:</strong> Pure Ghee and Kandi Podi.</li><li><strong>Customer-selectable accompaniments:</strong> Onion Raita, Green Salad and Curd Chillies.</li><li><strong>Soup — choose one:</strong> Sweet Corn Soup, Hot &amp; Sour Soup, Clear Vegetable Soup, Tomato Soup or Veg Manchow Soup.</li><li><strong>Welcome Drink — customer selectable:</strong> Fruit Punch, Badam Milk or Fresh Fruit Juice (depending on seasonal availability).</li><li><strong>Special Dessert:</strong> Ice Cream.</li><li>One 250 ml packaged drinking water bottle per guest.</li></ul></article></div>
+<div class="order-panel"><h3>Design Your Own Meal</h3><p>Create a personalised vegetarian menu for lunch, dinner or both. Minimum 20 guests. We will confirm dish availability and provide a customised quotation based on your selections and event requirements.</p><form class="enquiry-form" onsubmit="sendEnquiry(event,'meal')"><div class="form-grid"><label>Full Name *<input name="name" required autocomplete="name"></label><label>Mobile Number *<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel"></label><label>Meal Preference *<select name="meal" required><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Both lunch and dinner">Both lunch and dinner</option></select></label><label>Number of Guests *<input name="guests" required type="number" min="20"></label><label>Occasion<input name="occasion" placeholder="e.g. Birthday, housewarming, family function"></label><label>Event Date *<input name="date" required type="date"></label><label class="full">Event Location *<input name="location" required placeholder="Area, locality or venue"></label><label class="full">Preferred Dishes &amp; Additional Requirements *<textarea name="requirements" required placeholder="Preferred dishes, budget per guest or special requests"></textarea></label><div class="full"><button class="cta form-submit" type="submit">Send Custom Meal Enquiry on WhatsApp ↗</button><p class="form-hint">WhatsApp opens with your enquiry details for you to review and send.</p></div></div></form></div></div></section>
+
+
+
+<section class="menu-section" id="catering-faq">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Your questions, answered</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about our vegetarian catering services in Hyderabad.</p>
+    </div>
+
+    <div class="list-columns">
+      <article class="list-card">
+        <h3>Do you provide pure vegetarian catering?</h3>
+        <p>Yes. Annam Parabrahma Aaharam specialises in vegetarian catering for family gatherings, poojas, celebrations and special occasions.</p>
+      </article>
+
+      <article class="list-card">
+        <h3>What is the minimum guest count?</h3>
+        <p>Our breakfast and meal catering packages start at a minimum of 20 guests.</p>
+      </article>
+
+      <article class="list-card">
+        <h3>Which areas do you serve?</h3>
+        <p>We provide vegetarian catering services across Hyderabad, Telangana.</p>
+      </article>
+
+      <article class="list-card">
+        <h3>Can I customise the catering menu?</h3>
+        <p>Yes. You can select dishes from our menu and share your preferences. We will discuss availability and provide a customised quotation.</p>
+      </article>
+    </div>
+  </div>
+</section>
+  <section class="menu-section" id="transparent-pricing"><div class="container"><div class="section-heading"><span class="eyebrow">Clear, thoughtful and upfront</span><h2>Transparent Pricing</h2><p>Know what is included in your food package and what can be arranged separately.</p></div><div class="pricing"><article><h3>Included in Package Price</h3><p>All listed food items, plus basic disposable plates, spoons, tissues and standard food packaging, wherever applicable.</p></article><article><h3>Charged Separately, If Required</h3><p>Delivery and transportation. Reusable crockery rental, buffet counters and setup, food warmers, serving staff and other event or venue arrangements.</p></article></div><div class="note">Your final quotation will clearly specify the selected menu, guest count, location, inclusions and any additional charges before order confirmation.</div></div></section>
+<section class="menu-section"><div class="container"><div class="order-panel"><h3>Let’s Make Your Occasion Special</h3><p>Message us with your preferred menu, quantity or guest count, date and location. We will confirm availability and discuss your requirements before accepting the order.</p><a class="cta" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Annam%20Parabrahma%20Aaharam%20menu.%20Menu%20section%3A%20%20%7C%20Quantity%2Fguests%3A%20%20%7C%20Date%3A%20%20%7C%20Location%3A%20" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp ↗</a></div></div></section>
+
 <footer><div class="container"><strong>ANNAM PARABRAHMA AAHARAM</strong><p>Feeding The Soul, Not Just The Body</p><p>Hyderabad, Telangana · <a href="https://instagram.com/annamparabrahmaaaharam" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="mailto:annamparabrahma@gmail.com">Email us</a></p><p>© 2026 Annam Parabrahma Aaharam. All Rights Reserved. · <a href="index.html">Home</a></p></div></footer>
 
 <a class="float" href="https://wa.me/919000112505?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20current%20menu." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">✆</a><script>
+
+function sendEnquiry(event,type){event.preventDefault();const form=event.target;const d=new FormData(form);const labels=type==='breakfast'?'Build Your Breakfast':'Design Your Own Meal';const lines=['Hello, I would like to enquire about '+labels+'.','Full name: '+d.get('name'),'Mobile: '+d.get('mobile')];if(type==='breakfast'){lines.push('Guests: '+d.get('guests'));lines.push('Occasion: '+d.get('occasion'));}else{lines.push('Meal preference: '+d.get('meal'));lines.push('Guests: '+d.get('guests'));lines.push('Occasion: '+d.get('occasion'));}lines.push('Event date: '+d.get('date'));lines.push('Location: '+d.get('location'));lines.push('Preferred dishes / additional requirements: '+(d.get('requirements')||'Not specified'));const url='https://wa.me/919000112505?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener,noreferrer');}
+
 (function(){
  const toggle=document.querySelector('.site-menu-toggle');
  const nav=document.querySelector('.site-nav');

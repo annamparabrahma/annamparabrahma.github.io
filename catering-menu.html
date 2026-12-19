@@ -83,6 +83,19 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
 .section-heading .eyebrow{color:#73552f}
 .hero-intro .smallcap{color:#73552f}
 
+/* Compact, accessible catering FAQ accordion */
+#catering-faq .faq-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#catering-faq .faq-item{border-bottom:1px solid var(--line)}
+#catering-faq .faq-item:last-child{border-bottom:0}
+#catering-faq .faq-item summary{list-style:none;position:relative;cursor:pointer;padding:17px 42px 17px 2px;color:var(--forest);font:500 18px/1.35 var(--serif)}
+#catering-faq .faq-item summary::-webkit-details-marker{display:none}
+#catering-faq .faq-item summary:after{content:'+';position:absolute;right:8px;top:50%;transform:translateY(-50%);font:400 24px/1 var(--sans);color:var(--gold)}
+#catering-faq .faq-item[open] summary:after{content:'−'}
+#catering-faq .faq-item summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#catering-faq .faq-answer{padding:0 42px 14px 2px}
+#catering-faq .faq-answer p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:760px){#catering-faq .faq-item summary{font-size:17px;padding:15px 38px 15px 2px}#catering-faq .faq-answer{padding-right:28px}}
+
 /* Reduce excess space below the breakfast enquiry panel */
 #breakfast{padding-bottom:64px}
 @media(max-width:760px){
@@ -272,71 +285,71 @@ Tell us about your occasion, your traditions and the food your guests love. We w
       <p>Everything you need to know about our vegetarian catering services in Hyderabad.</p>
     </div>
 
-    <div class="list-columns">
-      <article class="list-card">
-        <h3>Do you provide pure vegetarian catering?</h3>
-        <p>Yes. Annam Parabrahma Aaharam specialises in pure vegetarian catering for family gatherings, poojas, celebrations and special occasions.</p>
-      </article>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Do you provide pure vegetarian catering?</summary>
+        <div class="faq-answer"><p>Yes. Annam Parabrahma Aaharam specialises in pure vegetarian catering for family gatherings, poojas, celebrations and special occasions.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>What is the minimum guest count?</h3>
-        <p>Our breakfast, lunch and dinner catering packages start at a minimum of 20 guests.</p>
-      </article>
+      <details class="faq-item">
+        <summary>What is the minimum guest count?</summary>
+        <div class="faq-answer"><p>Our breakfast, lunch and dinner catering packages start at a minimum of 20 guests.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Which areas do you serve?</h3>
-        <p>We provide vegetarian catering services across Hyderabad. Events outside our regular service area can be discussed based on location and logistics.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Which areas do you serve?</summary>
+        <div class="faq-answer"><p>We provide vegetarian catering services across Hyderabad. Events outside our regular service area can be discussed based on location and logistics.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>What is included in the package price?</h3>
-        <p>The package price covers the listed food items, along with basic disposable plates, spoons, tissues and standard food packaging, wherever applicable. All inclusions will be specified in your quotation.</p>
-      </article>
+      <details class="faq-item">
+        <summary>What is included in the package price?</summary>
+        <div class="faq-answer"><p>The package price covers the listed food items, along with basic disposable plates, spoons, tissues and standard food packaging, wherever applicable. All inclusions will be specified in your quotation.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Is transportation included in the package price?</h3>
-        <p>Transportation is charged separately based on the event location, distance and logistical requirements. Applicable charges will be confirmed in your quotation.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Is transportation included in the package price?</summary>
+        <div class="faq-answer"><p>Transportation is charged separately based on the event location, distance and logistical requirements. Applicable charges will be confirmed in your quotation.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Do you provide serving staff and buffet arrangements?</h3>
-        <p>Serving staff, buffet counters and setup, food warmers and reusable crockery rental are not included in the standard package. These can be discussed and quoted separately, subject to availability.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Do you provide serving staff and buffet arrangements?</summary>
+        <div class="faq-answer"><p>Serving staff, buffet counters and setup, food warmers and reusable crockery rental are not included in the standard package. These can be discussed and quoted separately, subject to availability.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Are live counters included in the catering packages?</h3>
-        <p>Live counters are optional additions and are quoted separately based on the selected items, venue, guest count and service requirements.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Are live counters included in the catering packages?</summary>
+        <div class="faq-answer"><p>Live counters are optional additions and are quoted separately based on the selected items, venue, guest count and service requirements.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>What is your approach to plastic packaging?</h3>
-        <p>We minimise plastic packaging and prefer suitable alternatives wherever practical. Plastic packaging is used only when specifically requested by the customer, subject to food-safety requirements and suitable material availability.</p>
-      </article>
+      <details class="faq-item">
+        <summary>What is your approach to plastic packaging?</summary>
+        <div class="faq-answer"><p>We minimise plastic packaging and prefer suitable alternatives wherever practical. Plastic packaging is used only when specifically requested by the customer, subject to food-safety requirements and suitable material availability.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Can I customise the menu selections?</h3>
-        <p>Yes. You can discuss your preferred dishes and available alternatives while enquiring about our Classic or Signature packages. Final selections and pricing will be confirmed based on availability and event requirements.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Can I customise the menu selections?</summary>
+        <div class="faq-answer"><p>Yes. You can discuss your preferred dishes and available alternatives while enquiring about our Classic or Signature packages. Final selections and pricing will be confirmed based on availability and event requirements.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Can you accommodate special dietary preferences?</h3>
-        <p>Sattvic food options and other specific dietary preferences can be discussed in advance. Availability will depend on the menu and event requirements.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Can you accommodate special dietary preferences?</summary>
+        <div class="faq-answer"><p>Sattvic food options and other specific dietary preferences can be discussed in advance. Availability will depend on the menu and event requirements.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>What are your payment terms?</h3>
-        <p>A 50% advance payment is required to confirm the booking. The remaining 50% is payable at the time of food delivery, before handover.</p>
-      </article>
+      <details class="faq-item">
+        <summary>What are your payment terms?</summary>
+        <div class="faq-answer"><p>A 50% advance payment is required to confirm the booking. The remaining 50% is payable at the time of food delivery, before handover.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>What is your cancellation policy?</h3>
-        <p>If you cancel more than 24 hours before the scheduled event time, your advance payment will be refunded in full. If cancellation is received within 24 hours of the event, the advance payment is non-refundable. If APA cancels a confirmed booking, all amounts received will be refunded in full.</p>
-      </article>
+      <details class="faq-item">
+        <summary>What is your cancellation policy?</summary>
+        <div class="faq-answer"><p>If you cancel more than 24 hours before the scheduled event time, your advance payment will be refunded in full. If cancellation is received within 24 hours of the event, the advance payment is non-refundable. If APA cancels a confirmed booking, all amounts received will be refunded in full.</p></div>
+      </details>
 
-      <article class="list-card">
-        <h3>Can I change my event date after confirming the booking?</h3>
-        <p>One date change is permitted if requested more than 24 hours before the scheduled event time, subject to availability. Your advance payment will be transferred to the revised date. Date changes requested within 24 hours of the event are not permitted.</p>
-      </article>
+      <details class="faq-item">
+        <summary>Can I change my event date after confirming the booking?</summary>
+        <div class="faq-answer"><p>One date change is permitted if requested more than 24 hours before the scheduled event time, subject to availability. Your advance payment will be transferred to the revised date. Date changes requested within 24 hours of the event are not permitted.</p></div>
+      </details>
     </div>
   </div>
 </section>

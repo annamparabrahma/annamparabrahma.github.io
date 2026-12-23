@@ -1183,4 +1183,23 @@ footer{background:var(--forest2);color:white;padding:55px 0 28px}footer .contain
  render();
 })();
 </script>
+
+<script>
+(function(){
+  if (window.__apaWhatsAppTrackingInstalled) return;
+  window.__apaWhatsAppTrackingInstalled = true;
+  document.addEventListener('click', function(event) {
+    const link = event.target.closest('a[href*="wa.me/"]');
+    if (!link) return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'whatsapp_click', {
+        link_url: link.href,
+        link_text: (link.innerText || link.getAttribute('aria-label') || 'WhatsApp').trim(),
+        page_location: window.location.href,
+        transport_type: 'beacon'
+      });
+    }
+  });
+})();
+</script>
 </body></html>
